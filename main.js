@@ -307,19 +307,19 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
-      const cellW = 10;
-      const cellH = 14;
-      const cols = Math.ceil(w / cellW);
-      const rows = Math.ceil(h / cellH);
       ctx.font = '11px "Courier Prime", monospace';
       ctx.fillStyle = "rgba(18, 18, 18, 0.28)";
+      const charW = ctx.measureText("M").width || 6.6;
+      const cellH = 13;
+      const cols = Math.ceil(w / charW) + 2;
+      const rows = Math.ceil(h / cellH) + 1;
 
       for (let r = 0; r < rows; r += 1) {
         const ny = (r / rows - 0.5) * 2;
         let line = "";
         for (let c = 0; c < cols; c += 1) {
-          const nx = (c / cols - 0.5) * 2.4;
-          const distCenter = Math.hypot(nx * 0.72, ny);
+          const nx = (c / cols - 0.5) * 2.2;
+          const distCenter = Math.hypot(nx * 0.65, ny * 0.9);
           const distCursor = Math.hypot(
             c / cols - pointerX,
             (r / rows - pointerY) * 0.8
@@ -328,7 +328,7 @@
             Math.sin(distCenter * 5.2 - t) * 0.36 +
             Math.cos(nx * 2.4 - ny * 1.9 + t * 0.45) * 0.28 +
             Math.cos(distCursor * 8.5 - t * 0.9) * 0.16;
-          const contour = Math.max(0, 0.82 - distCenter * 0.42);
+          const contour = Math.max(0.18, 0.88 - distCenter * 0.34);
           const v = Math.max(0, Math.min(0.999, (field * 0.5 + 0.5) * contour));
           line += glyphs[Math.floor(v * glyphs.length)];
         }
