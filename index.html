@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sitian Tu · AI Agent &amp; Benchmark Researcher</title>
+    <title>SITIAN TU · AI Agent &amp; Benchmark Researcher</title>
     <meta
       name="description"
       content="Sitian Tu — Researcher at University College London working on AI Agents, Benchmarks, and Continual Learning."
@@ -19,454 +19,738 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand-mark" href="#about" aria-label="Sitian Tu home">
-          <span class="brand-wordmark">SITIAN TU</span>
-          <span class="brand-coord mono">51.5246° N, 0.1340° W</span>
-        </a>
-
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#publications">Publications</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <button
-          class="menu-toggle mono"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          MENU
-        </button>
+    <div
+      id="oa-splash"
+      class="oa-splash"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enter Sitian Tu research archive"
+      tabindex="0"
+    >
+      <canvas id="splash-spiral" class="splash-spiral" aria-hidden="true"></canvas>
+      <div class="splash-coords mono">
+        <span class="splash-chip">51.5246° N, 0.1340° W</span>
+        <span class="splash-chip splash-chip-center">SITIAN TU · UCL</span>
+        <span class="splash-chip">AI AGENT · BENCHMARK</span>
       </div>
+      <button id="splash-enter" class="splash-enter mono" type="button">
+        CLICK TO ENTER ▶︎
+      </button>
+    </div>
 
-      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+    <canvas id="ascii-backdrop" class="ascii-backdrop" aria-hidden="true"></canvas>
+
+    <div id="oa-shell" class="oa-shell">
+      <header class="oa-header">
+        <div class="oa-header-desktop">
+          <button class="oa-nav-chip" type="button" data-route="about">
+            ABOUT
+          </button>
+          <button class="oa-nav-chip" type="button" data-route="publications">
+            PUBLICATIONS
+          </button>
+          <button
+            class="oa-wordmark-chip"
+            type="button"
+            data-route="home"
+            aria-label="Sitian Tu home"
+          >
+            SITIAN TU
+          </button>
+          <button class="oa-nav-chip" type="button" data-route="research">
+            RESEARCH
+          </button>
+          <button class="oa-nav-chip" type="button" data-route="links">
+            LINKS
+          </button>
+        </div>
+
+        <div class="oa-header-mobile">
+          <button
+            class="oa-wordmark-chip"
+            type="button"
+            data-route="home"
+            aria-label="Sitian Tu home"
+          >
+            SITIAN TU
+          </button>
+          <button
+            id="mobile-menu-btn"
+            class="oa-nav-chip mono"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            MENU
+          </button>
+        </div>
+      </header>
+
+      <nav
+        id="mobile-drawer"
+        class="oa-mobile-drawer"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        <button class="oa-drawer-link" type="button" data-route="home">HOME</button>
+        <button class="oa-drawer-link" type="button" data-route="about">ABOUT</button>
+        <button class="oa-drawer-link" type="button" data-route="publications">
+          PUBLICATIONS
+        </button>
+        <button class="oa-drawer-link" type="button" data-route="research">
+          RESEARCH
+        </button>
+        <button class="oa-drawer-link" type="button" data-route="links">LINKS</button>
       </nav>
-    </header>
 
-    <main id="main">
-      <section id="about" class="hero container" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow mono">UNIVERSITY COLLEGE LONDON · LONDON, UK</p>
-          <h1 id="hero-title" class="hero-title">Sitian Tu</h1>
-          <p class="hero-tagline">
-            AI Agents, Benchmarks, and Continual Learning.
-          </p>
-          <div class="bio-paragraphs">
-            <p>
-              I am an undergraduate researcher at University College London (UCL)
-              and a Research Assistant advised by Prof. Jun Wang. My research
-              focuses on <strong>AI Agents</strong> and <strong>Benchmarks</strong>,
-              investigating how language-model agents learn from long-horizon
-              experience, synthesize training signals, and reconstruct complex
-              real-world software.
-            </p>
-            <p>
-              Previously, I was awarded a Summer Research Studentship at
-              <a
-                class="inline-link"
-                href="https://luma-lab.ai/"
-                target="_blank"
-                rel="noreferrer"
-                >LUMA Lab</a
+      <main id="main" class="oa-main">
+        <section
+          id="view-home"
+          class="oa-view oa-view-home is-active"
+          data-view="home"
+          aria-label="Featured cover"
+        >
+          <button
+            id="cover-frame"
+            class="oa-cover-frame"
+            type="button"
+            data-route="publications"
+            aria-label="Enter publications"
+          >
+            <span class="cover-top mono">
+              <span>EDITION 2026</span>
+              <span>51.5246° N, 0.1340° W</span>
+            </span>
+            <span class="cover-stage">
+              <canvas
+                id="hero-artwork"
+                class="hero-artwork"
+                aria-hidden="true"
+              ></canvas>
+            </span>
+            <span class="cover-bottom mono">
+              <span>AI AGENT · BENCHMARK</span>
+              <span class="cover-cta">PUBLICATIONS ▶︎</span>
+            </span>
+          </button>
+        </section>
+
+        <section
+          id="view-publications"
+          class="oa-view oa-view-inner"
+          data-view="publications"
+          aria-labelledby="pub-heading"
+          hidden
+        >
+          <div class="oa-inner-wrap">
+            <div class="oa-title-cutout">
+              <span class="mono oa-eyebrow">01 / RESEARCH</span>
+              <h1 id="pub-heading" class="oa-page-title">PUBLICATIONS</h1>
+            </div>
+
+            <div class="oa-controls-strip">
+              <div class="oa-filter-group" role="group" aria-label="Filter topic">
+                <button
+                  class="oa-strip-btn is-active mono"
+                  type="button"
+                  data-filter="all"
+                >
+                  ALL (2)
+                </button>
+                <button
+                  class="oa-strip-btn mono"
+                  type="button"
+                  data-filter="coding-agents"
+                >
+                  CODING AGENTS
+                </button>
+                <button
+                  class="oa-strip-btn mono"
+                  type="button"
+                  data-filter="continual-learning"
+                >
+                  CONTINUAL LEARNING
+                </button>
+              </div>
+              <label class="sr-only" for="pub-search">Search publications</label>
+              <input
+                id="pub-search"
+                class="oa-search-input mono"
+                type="search"
+                placeholder="SEARCH TITLE, AUTHOR, ARXIV..."
+                autocomplete="off"
+              />
+            </div>
+
+            <ol class="oa-pub-grid" id="pub-list">
+              <li
+                class="oa-pub-card"
+                data-topic="coding-agents"
+                data-search="programbench pro can coding agents rebuild real-world gui applications deyao hong yixuan shi sitian tu huichi zhou arxiv 2612.33947 benchmark gui software"
               >
-              (UCL, advised by Dr. Qiao), and completed engineering and data
-              internships at The Ringley Group in London and Sunny Optical
-              Technology in Hangzhou.
+                <button
+                  class="oa-pub-thumb"
+                  type="button"
+                  data-lightbox="programbench"
+                  aria-label="Preview ProgramBench Pro diagram and details"
+                >
+                  <svg
+                    viewBox="0 0 400 260"
+                    class="pub-diagram"
+                    role="img"
+                    aria-label="ProgramBench Pro black-box GUI software reconstruction schematic"
+                  >
+                    <rect width="400" height="260" fill="#f5f4ef" />
+                    <g stroke="#121212" fill="none" stroke-width="1">
+                      <rect x="28" y="34" width="142" height="170" />
+                      <line x1="28" y1="54" x2="170" y2="54" />
+                      <circle cx="38" cy="44" r="2.2" fill="#121212" />
+                      <circle cx="47" cy="44" r="2.2" />
+                      <circle cx="56" cy="44" r="2.2" />
+                      <rect x="42" y="68" width="114" height="50" stroke-dasharray="3 3" />
+                      <rect x="42" y="130" width="52" height="58" />
+                      <rect x="104" y="130" width="52" height="58" />
+                      <path d="M178 119 L222 119" stroke-width="1.2" />
+                      <path d="M216 114 L222 119 L216 124" />
+                      <rect x="230" y="34" width="142" height="170" fill="#efefef" />
+                      <line x1="230" y1="54" x2="372" y2="54" />
+                      <rect x="244" y="68" width="114" height="50" />
+                      <line x1="252" y1="84" x2="334" y2="84" />
+                      <line x1="252" y1="96" x2="318" y2="96" />
+                      <line x1="252" y1="108" x2="342" y2="108" />
+                      <rect x="244" y="130" width="52" height="58" fill="#121212" />
+                      <rect x="306" y="130" width="52" height="58" />
+                    </g>
+                    <g fill="#121212" font-family="Courier Prime, monospace" font-size="9">
+                      <text x="28" y="226">37 REAL-WORLD APPS · 8H EPISODES</text>
+                      <text x="314" y="226">FIG. P1</text>
+                    </g>
+                  </svg>
+                </button>
+
+                <div class="oa-pub-body">
+                  <div class="oa-pub-meta mono">
+                    <span>PREPRINT · arXiv:2612.33947</span>
+                    <span>DEC 2026</span>
+                  </div>
+                  <h2 class="oa-pub-title">
+                    <a
+                      href="https://arxiv.org/abs/2612.33947"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI
+                      Applications?
+                    </a>
+                  </h2>
+                  <p class="oa-pub-authors" data-author-block>
+                    <span class="authors-short">
+                      Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang,
+                      Chengxing Xie, ..., <strong>Sitian Tu</strong>, Haonian
+                      Ji, Huichi Zhou, ..., Huan-ang Gao
+                    </span>
+                    <span class="authors-full" hidden>
+                      Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang,
+                      Chengxing Xie, Wenyi Li, Zheng Jiang, Erle Zhu, Junxiao
+                      Yang, Bo Zhang, Mingyu Su, Mingju Gao, Yizhe Chi,
+                      Xiangyang Wang, Youjie Zheng, Kaicheng Yang, Tianwei Luo,
+                      Xinyu Liu, Hengchang Liu, Junhao Wang, Yuchen Fan,
+                      Bingxiang He, Cheng Qian, Shulin Tian,
+                      <strong>Sitian Tu</strong>, Haonian Ji, Huichi Zhou,
+                      Mengyue Yang, Lingrui Mei, Huaxiu Yao, Kaisen Yang, Calvin
+                      Xiao, Huan-ang Gao
+                    </span>
+                    <button
+                      class="oa-inline-btn mono"
+                      type="button"
+                      aria-expanded="false"
+                      data-short-label="ALL 33 AUTHORS"
+                      data-full-label="COLLAPSE"
+                    >
+                      ALL 33 AUTHORS
+                    </button>
+                  </p>
+                  <p class="oa-pub-desc">
+                    Benchmarks autonomous coding agents on rebuilding 37 mature
+                    full-stack web, desktop, and terminal applications from
+                    scratch through 8-hour black-box exploration episodes.
+                  </p>
+                  <div class="oa-pub-actions mono">
+                    <a
+                      class="oa-action-chip"
+                      href="https://arxiv.org/abs/2612.33947"
+                      target="_blank"
+                      rel="noreferrer"
+                      >PAPER ↗</a
+                    >
+                    <a
+                      class="oa-action-chip"
+                      href="https://huggingface.co/datasets/Einsia/ProgramBench-Pro"
+                      target="_blank"
+                      rel="noreferrer"
+                      >DATASET ↗</a
+                    >
+                    <a
+                      class="oa-action-chip"
+                      href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
+                      target="_blank"
+                      rel="noreferrer"
+                      >SCHOLAR ↗</a
+                    >
+                    <button
+                      class="oa-action-chip"
+                      type="button"
+                      data-lightbox="programbench"
+                    >
+                      PREVIEW ▶︎
+                    </button>
+                  </div>
+                </div>
+              </li>
+
+              <li
+                class="oa-pub-card"
+                data-topic="continual-learning"
+                data-search="continual learning exam benchmarking long-horizon rsi and experiential learning in llm agents haoyu zhao sitian tu yuxuan huang huichi zhou jun wang arxiv 2610.33956"
+              >
+                <button
+                  class="oa-pub-thumb"
+                  type="button"
+                  data-lightbox="cle"
+                  aria-label="Preview Continual Learning Exam diagram and details"
+                >
+                  <svg
+                    viewBox="0 0 400 260"
+                    class="pub-diagram"
+                    role="img"
+                    aria-label="Continual Learning Exam five-level progressive ladder diagram"
+                  >
+                    <rect width="400" height="260" fill="#f5f4ef" />
+                    <g stroke="#121212" stroke-width="1">
+                      <rect x="44" y="168" width="54" height="36" fill="#efefef" />
+                      <rect x="106" y="142" width="54" height="62" fill="#e5e5e5" />
+                      <rect x="168" y="114" width="54" height="90" fill="#d9d9d9" />
+                      <rect x="230" y="84" width="54" height="120" fill="#c7c7c7" />
+                      <rect x="292" y="52" width="54" height="152" fill="#121212" />
+                      <path
+                        d="M71 154 L133 128 L195 100 L257 70 L319 38"
+                        fill="none"
+                        stroke-dasharray="4 4"
+                      />
+                      <circle cx="319" cy="38" r="4" fill="#121212" />
+                    </g>
+                    <g fill="#121212" font-family="Courier Prime, monospace" font-size="9">
+                      <text x="64" y="190">L1</text>
+                      <text x="126" y="164">L2</text>
+                      <text x="188" y="136">L3</text>
+                      <text x="250" y="106">L4</text>
+                      <text x="312" y="74" fill="#f5f4ef">L5</text>
+                      <text x="44" y="226">120 TASKS · 600 LEVELS · 12 DOMAINS</text>
+                      <text x="314" y="226">FIG. P2</text>
+                    </g>
+                  </svg>
+                </button>
+
+                <div class="oa-pub-body">
+                  <div class="oa-pub-meta mono">
+                    <span>PREPRINT · arXiv:2610.33956</span>
+                    <span>OCT 2026 · 4 CITES</span>
+                  </div>
+                  <h2 class="oa-pub-title">
+                    <a
+                      href="https://arxiv.org/abs/2610.33956"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Continual Learning Exam: Benchmarking Long-Horizon RSI and
+                      Experiential Learning in LLM Agents
+                    </a>
+                  </h2>
+                  <p class="oa-pub-authors" data-author-block>
+                    <span class="authors-short">
+                      Haoyu Zhao, <strong>Sitian Tu</strong>, Yuxuan Huang,
+                      Huichi Zhou, Zhangyue Yin, Jiahao Huang, ..., Huaxiu Yao,
+                      Meng Fang, Jun Wang
+                    </span>
+                    <span class="authors-full" hidden>
+                      Haoyu Zhao, <strong>Sitian Tu</strong>, Yuxuan Huang,
+                      Huichi Zhou, Zhangyue Yin, Jiahao Huang, Jingyuan Xu,
+                      Tianmiao Shi, Jin Shi, Nianxi Zhang, Yangmiao Zhang,
+                      Zhuolang Chan, Huiyan Hu, Chenchao Sheng, Yaqing Luo, Yue
+                      Chen, Huaxiu Yao, Meng Fang, Jun Wang
+                    </span>
+                    <button
+                      class="oa-inline-btn mono"
+                      type="button"
+                      aria-expanded="false"
+                      data-short-label="ALL 19 AUTHORS"
+                      data-full-label="COLLAPSE"
+                    >
+                      ALL 19 AUTHORS
+                    </button>
+                  </p>
+                  <p class="oa-pub-desc">
+                    Evaluates long-horizon recursive self-improvement and
+                    experiential learning in LLM agents across 120 tasks and 600
+                    progressive five-level ladders spanning 12 domains.
+                  </p>
+                  <div class="oa-pub-actions mono">
+                    <a
+                      class="oa-action-chip"
+                      href="https://arxiv.org/abs/2610.33956"
+                      target="_blank"
+                      rel="noreferrer"
+                      >PAPER ↗</a
+                    >
+                    <a
+                      class="oa-action-chip"
+                      href="https://huggingface.co/Continual-Learning-Exam"
+                      target="_blank"
+                      rel="noreferrer"
+                      >HUGGING FACE ↗</a
+                    >
+                    <a
+                      class="oa-action-chip"
+                      href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
+                      target="_blank"
+                      rel="noreferrer"
+                      >SCHOLAR ↗</a
+                    >
+                    <button
+                      class="oa-action-chip"
+                      type="button"
+                      data-lightbox="cle"
+                    >
+                      PREVIEW ▶︎
+                    </button>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <p id="pub-empty" class="oa-empty-strip mono" hidden>
+              NO PUBLICATIONS MATCH THE CURRENT FILTER.
             </p>
           </div>
+        </section>
 
-          <div class="profile-links" aria-label="Academic and code profiles">
+        <section
+          id="view-about"
+          class="oa-view oa-view-inner"
+          data-view="about"
+          aria-labelledby="about-heading"
+          hidden
+        >
+          <div class="oa-inner-wrap oa-about-wrap">
+            <article class="oa-manifesto-card">
+              <p class="mono oa-eyebrow">
+                UNIVERSITY COLLEGE LONDON · 51.5246° N, 0.1340° W
+              </p>
+              <h1 id="about-heading" class="oa-manifesto-title">Sitian Tu</h1>
+              <p class="oa-manifesto-tagline">
+                AI Agents, Benchmarks, and Continual Learning.
+              </p>
+
+              <div class="oa-manifesto-copy">
+                <p>
+                  I am an undergraduate researcher at
+                  <strong>University College London (UCL)</strong> and a
+                  Research Assistant advised by <strong>Prof. Jun Wang</strong>.
+                  My research centers on <strong>AI Agent</strong> and
+                  <strong>Benchmark</strong> design—studying how language-model
+                  agents accumulate experience over long horizons, synthesize
+                  training data, and engineer complete software systems.
+                </p>
+                <p>
+                  Previously, I received a Summer Research Studentship at
+                  <a
+                    class="oa-text-link"
+                    href="https://luma-lab.ai/"
+                    target="_blank"
+                    rel="noreferrer"
+                    >LUMA Lab</a
+                  >
+                  at UCL, advised by Dr. Qiao.
+                </p>
+              </div>
+
+              <div class="oa-stats-strip" aria-label="Google Scholar statistics">
+                <div class="oa-stat">
+                  <span class="oa-stat-num">2</span>
+                  <span class="oa-stat-label mono">PREPRINTS (2026)</span>
+                </div>
+                <div class="oa-stat">
+                  <span class="oa-stat-num">4</span>
+                  <span class="oa-stat-label mono">CITATIONS</span>
+                </div>
+                <div class="oa-stat">
+                  <span class="oa-stat-num oa-stat-text">AI Agent · Benchmark</span>
+                  <span class="oa-stat-label mono">GOOGLE SCHOLAR</span>
+                </div>
+              </div>
+
+              <div class="oa-manifesto-links mono">
+                <a
+                  class="oa-action-chip"
+                  href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
+                  target="_blank"
+                  rel="noreferrer"
+                  >GOOGLE SCHOLAR ↗</a
+                >
+                <a
+                  class="oa-action-chip"
+                  href="https://github.com/Ricky-S-Tu"
+                  target="_blank"
+                  rel="noreferrer"
+                  >GITHUB ↗</a
+                >
+                <a
+                  class="oa-action-chip"
+                  href="https://huggingface.co/R1ckyTu"
+                  target="_blank"
+                  rel="noreferrer"
+                  >HUGGING FACE ↗</a
+                >
+                <a
+                  class="oa-action-chip"
+                  href="https://www.linkedin.com/in/ricky-tu/"
+                  target="_blank"
+                  rel="noreferrer"
+                  >LINKEDIN ↗</a
+                >
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          id="view-research"
+          class="oa-view oa-view-inner"
+          data-view="research"
+          aria-labelledby="research-heading"
+          hidden
+        >
+          <div class="oa-inner-wrap">
+            <div class="oa-title-cutout">
+              <span class="mono oa-eyebrow">02 / BEYOND THE PAPERS</span>
+              <h1 id="research-heading" class="oa-page-title">
+                RESEARCH &amp; EDUCATION
+              </h1>
+            </div>
+
+            <div class="oa-three-col">
+              <article class="oa-panel">
+                <h2 class="oa-panel-heading mono">RESEARCH POSITIONS</h2>
+
+                <div class="oa-entry">
+                  <p class="oa-entry-date mono">MAR 2026 — PRESENT · UCL</p>
+                  <h3 class="oa-entry-title">Research Assistant</h3>
+                  <p class="oa-entry-org">
+                    University College London · Prof. Jun Wang
+                  </p>
+                  <p class="oa-entry-desc">
+                    AI agents, benchmark evaluation, synthetic data generation,
+                    and long-horizon continual learning.
+                  </p>
+                </div>
+
+                <div class="oa-entry">
+                  <p class="oa-entry-date mono">MAY — JUL 2026 · UCL</p>
+                  <h3 class="oa-entry-title">Summer Research Studentship</h3>
+                  <p class="oa-entry-org">
+                    <a
+                      class="oa-text-link"
+                      href="https://luma-lab.ai/"
+                      target="_blank"
+                      rel="noreferrer"
+                      >LUMA Lab ↗</a
+                    >
+                    · Dr. Qiao
+                  </p>
+                  <p class="oa-entry-desc">
+                    Undergraduate research studentship investigating agentic
+                    learning systems and evaluation.
+                  </p>
+                </div>
+              </article>
+
+              <article class="oa-panel">
+                <h2 class="oa-panel-heading mono">RESEARCH DIRECTIONS</h2>
+
+                <div class="oa-entry">
+                  <p class="oa-entry-date mono">01 / CORE FOCUS</p>
+                  <h3 class="oa-entry-title">AI Agent</h3>
+                  <p class="oa-entry-desc">
+                    Autonomous software engineering agents, memory and
+                    experience utilization, and recursive self-improvement
+                    across multi-turn trajectories.
+                  </p>
+                </div>
+
+                <div class="oa-entry">
+                  <p class="oa-entry-date mono">02 / CORE FOCUS</p>
+                  <h3 class="oa-entry-title">Benchmark</h3>
+                  <p class="oa-entry-desc">
+                    Designing high-signal, real-world evaluation suites—from
+                    black-box GUI application reconstruction (ProgramBench Pro)
+                    to progressive five-level skill ladders (CLE).
+                  </p>
+                </div>
+              </article>
+
+              <article class="oa-panel">
+                <h2 class="oa-panel-heading mono">EDUCATION &amp; HONORS</h2>
+
+                <div class="oa-entry">
+                  <p class="oa-entry-date mono">2024 — 2027 · LONDON, UK</p>
+                  <h3 class="oa-entry-title">University College London</h3>
+                  <p class="oa-entry-org">BEng Mechanical Engineering</p>
+                  <p class="oa-entry-desc">
+                    First-year average: 80% · Top 5% of cohort.
+                  </p>
+                </div>
+
+                <div class="oa-entry">
+                  <p class="oa-entry-date mono">2025 · UCL</p>
+                  <h3 class="oa-entry-title">IMechE Design Challenge</h3>
+                  <p class="oa-entry-org">Team Leader &amp; Model Designer</p>
+                  <p class="oa-entry-desc">
+                    Led a six-person team from simulation and CAD to a
+                    functioning autonomous stop-and-return prototype.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="view-links"
+          class="oa-view oa-view-inner"
+          data-view="links"
+          aria-labelledby="links-heading"
+          hidden
+        >
+          <div class="oa-inner-wrap oa-about-wrap">
+            <article class="oa-manifesto-card">
+              <p class="mono oa-eyebrow">03 / DIRECTORY</p>
+              <h1 id="links-heading" class="oa-manifesto-title">
+                Academic &amp; Code Profiles
+              </h1>
+
+              <ul class="oa-directory-list">
+                <li>
+                  <a
+                    href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span class="mono">GOOGLE SCHOLAR</span>
+                    <span class="oa-dir-meta mono">s4zBu28AAAAJ ↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/Ricky-S-Tu"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span class="mono">GITHUB</span>
+                    <span class="oa-dir-meta mono">@Ricky-S-Tu ↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://huggingface.co/R1ckyTu"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span class="mono">HUGGING FACE</span>
+                    <span class="oa-dir-meta mono">@R1ckyTu ↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/ricky-tu/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span class="mono">LINKEDIN</span>
+                    <span class="oa-dir-meta mono">/in/ricky-tu ↗</span>
+                  </a>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="oa-footer">
+        <div class="oa-footer-inner">
+          <p class="oa-footer-banner mono">
+            SITIAN TU · UNIVERSITY COLLEGE LONDON · AI AGENT &amp; BENCHMARK RESEARCH ARCHIVE.
+          </p>
+          <div class="oa-footer-links mono">
+            <button type="button" data-route="home">HOME</button>
+            <button type="button" data-route="about">ABOUT</button>
+            <button type="button" data-route="publications">PUBLICATIONS</button>
+            <button type="button" data-route="research">RESEARCH</button>
             <a
-              class="pill-link"
               href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
               target="_blank"
               rel="noreferrer"
+              >GOOGLE SCHOLAR</a
             >
-              Google Scholar <span aria-hidden="true">↗</span>
-            </a>
             <a
-              class="pill-link"
               href="https://github.com/Ricky-S-Tu"
               target="_blank"
               rel="noreferrer"
+              >GITHUB</a
             >
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
             <a
-              class="pill-link"
+              href="https://huggingface.co/R1ckyTu"
+              target="_blank"
+              rel="noreferrer"
+              >HUGGING FACE</a
+            >
+            <a
               href="https://www.linkedin.com/in/ricky-tu/"
               target="_blank"
               rel="noreferrer"
+              >LINKEDIN</a
             >
-              LinkedIn <span aria-hidden="true">↗</span>
-            </a>
           </div>
-        </div>
-
-        <figure class="specimen-card" aria-label="Generative monochrome ASCII field">
-          <div class="specimen-bar mono">
-            <span>FIG. 01 · AGENT BENCHMARKS</span>
-            <button
-              id="ascii-toggle"
-              class="specimen-control mono"
-              type="button"
-              aria-pressed="false"
-            >
-              PAUSE
-            </button>
-          </div>
-          <div class="specimen-stage">
-            <pre id="ascii-canvas" class="ascii-canvas mono" aria-hidden="true"></pre>
-          </div>
-          <figcaption class="specimen-footer mono">
-            <span>AI AGENT · BENCHMARK</span>
-            <span>UCL · LONDON</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="stats-section container" aria-label="Academic overview">
-        <div class="stats-bar">
-          <div class="stat-item">
-            <span class="stat-value">2</span>
-            <span class="stat-label mono">PREPRINTS (2026)</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">4</span>
-            <span class="stat-label mono">CITATIONS</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value stat-value-text">AI Agent · Benchmark</span>
-            <span class="stat-label mono">RESEARCH INTERESTS</span>
-          </div>
-          <div class="stat-meta mono">
-            <a
-              class="inline-link"
-              href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
-              target="_blank"
-              rel="noreferrer"
-              >From Google Scholar ↗</a
-            >
-            <span>Updated Dec 2026</span>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="publications"
-        class="section container"
-        aria-labelledby="publications-title"
-      >
-        <div class="section-header">
-          <div>
-            <p class="eyebrow mono">01 / RESEARCH</p>
-            <h2 id="publications-title" class="section-title">Publications</h2>
-          </div>
-          <p class="section-note mono" id="pub-count">2 publications</p>
-        </div>
-
-        <div class="pub-toolbar">
-          <label class="sr-only" for="pub-search">Filter publications</label>
-          <input
-            id="pub-search"
-            class="pub-search"
-            type="search"
-            placeholder="Search title, author, or benchmark..."
-            autocomplete="off"
-          />
-          <div class="filter-pills" role="group" aria-label="Filter by topic">
-            <button class="filter-pill is-active mono" type="button" data-filter="all">
-              ALL
-            </button>
-            <button class="filter-pill mono" type="button" data-filter="coding-agents">
-              CODING AGENTS
-            </button>
-            <button class="filter-pill mono" type="button" data-filter="continual-learning">
-              CONTINUAL LEARNING
+          <div class="oa-footer-controls mono">
+            <button id="replay-intro" type="button">REPLAY INTRO ▶︎</button>
+            <button id="ascii-toggle" type="button" aria-pressed="false">
+              PAUSE ASCII
             </button>
           </div>
         </div>
+      </footer>
+    </div>
 
-        <ol class="pub-list" id="pub-list">
-          <li
-            class="pub-card"
-            data-topic="coding-agents"
-            data-search="programbench pro can coding agents rebuild real-world gui applications deyao hong yixuan shi sitian tu huichi zhou arxiv 2612.33947 benchmark gui software"
-          >
-            <div class="pub-top">
-              <span class="pub-badge mono">PREPRINT · arXiv:2612.33947 · DEC 2026</span>
-              <span class="pub-tag mono">CODING AGENTS · BENCHMARK</span>
-            </div>
-            <h3 class="pub-title">
-              <a
-                href="https://arxiv.org/abs/2612.33947"
-                target="_blank"
-                rel="noreferrer"
-              >
-                ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI
-                Applications?
-              </a>
-            </h3>
-            <p class="pub-authors" data-author-block>
-              <span class="authors-short">
-                Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang, Chengxing Xie,
-                ..., <strong>Sitian Tu</strong>, Haonian Ji, Huichi Zhou, ...,
-                Huan-ang Gao
-              </span>
-              <span class="authors-full" hidden>
-                Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang, Chengxing Xie,
-                Wenyi Li, Zheng Jiang, Erle Zhu, Junxiao Yang, Bo Zhang, Mingyu
-                Su, Mingju Gao, Yizhe Chi, Xiangyang Wang, Youjie Zheng,
-                Kaicheng Yang, Tianwei Luo, Xinyu Liu, Hengchang Liu, Junhao
-                Wang, Yuchen Fan, Bingxiang He, Cheng Qian, Shulin Tian,
-                <strong>Sitian Tu</strong>, Haonian Ji, Huichi Zhou, Mengyue
-                Yang, Lingrui Mei, Huaxiu Yao, Kaisen Yang, Calvin Xiao,
-                Huan-ang Gao
-              </span>
-              <button
-                class="authors-toggle mono"
-                type="button"
-                aria-expanded="false"
-                data-short-label="All 33 authors"
-                data-full-label="Collapse authors"
-              >
-                All 33 authors
-              </button>
-            </p>
-            <p class="pub-summary">
-              Evaluates autonomous coding agents on rebuilding 37 mature
-              real-world full-stack web, desktop, and terminal applications from
-              scratch via 8-hour black-box interaction episodes.
-            </p>
-            <div class="pub-actions mono">
-              <a
-                class="action-link"
-                href="https://arxiv.org/abs/2612.33947"
-                target="_blank"
-                rel="noreferrer"
-                >Paper ↗</a
-              >
-              <a
-                class="action-link"
-                href="https://huggingface.co/datasets/Einsia/ProgramBench-Pro"
-                target="_blank"
-                rel="noreferrer"
-                >Dataset ↗</a
-              >
-              <a
-                class="action-link"
-                href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
-                target="_blank"
-                rel="noreferrer"
-                >Scholar ↗</a
-              >
-            </div>
-          </li>
-
-          <li
-            class="pub-card"
-            data-topic="continual-learning"
-            data-search="continual learning exam benchmarking long-horizon rsi and experiential learning in llm agents haoyu zhao sitian tu yuxuan huang huichi zhou jun wang arxiv 2610.33956"
-          >
-            <div class="pub-top">
-              <span class="pub-badge mono">PREPRINT · arXiv:2610.33956 · OCT 2026</span>
-              <span class="pub-tag mono">CONTINUAL LEARNING · RSI</span>
-            </div>
-            <h3 class="pub-title">
-              <a
-                href="https://arxiv.org/abs/2610.33956"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Continual Learning Exam: Benchmarking Long-Horizon RSI and
-                Experiential Learning in LLM Agents
-              </a>
-            </h3>
-            <p class="pub-authors" data-author-block>
-              <span class="authors-short">
-                Haoyu Zhao, <strong>Sitian Tu</strong>, Yuxuan Huang, Huichi
-                Zhou, Zhangyue Yin, Jiahao Huang, ..., Huaxiu Yao, Meng Fang,
-                Jun Wang
-              </span>
-              <span class="authors-full" hidden>
-                Haoyu Zhao, <strong>Sitian Tu</strong>, Yuxuan Huang, Huichi
-                Zhou, Zhangyue Yin, Jiahao Huang, Jingyuan Xu, Tianmiao Shi, Jin
-                Shi, Nianxi Zhang, Yangmiao Zhang, Zhuolang Chan, Huiyan Hu,
-                Chenchao Sheng, Yaqing Luo, Yue Chen, Huaxiu Yao, Meng Fang, Jun
-                Wang
-              </span>
-              <button
-                class="authors-toggle mono"
-                type="button"
-                aria-expanded="false"
-                data-short-label="All 19 authors"
-                data-full-label="Collapse authors"
-              >
-                All 19 authors
-              </button>
-            </p>
-            <p class="pub-summary">
-              A benchmark of 120 tasks organized into 600 progressive five-level
-              ladders across 12 domains to measure long-horizon experiential
-              learning and recursive self-improvement in LLM agents.
-            </p>
-            <div class="pub-actions mono">
-              <a
-                class="action-link"
-                href="https://arxiv.org/abs/2610.33956"
-                target="_blank"
-                rel="noreferrer"
-                >Paper ↗</a
-              >
-              <a
-                class="action-link"
-                href="https://huggingface.co/Continual-Learning-Exam"
-                target="_blank"
-                rel="noreferrer"
-                >Hugging Face ↗</a
-              >
-              <a
-                class="action-link"
-                href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
-                target="_blank"
-                rel="noreferrer"
-                >Scholar (4 cites) ↗</a
-              >
-            </div>
-          </li>
-        </ol>
-
-        <p id="pub-empty" class="pub-empty mono" hidden>
-          No publications match the current filter.
-        </p>
-      </section>
-
-      <section
-        id="experience"
-        class="section container"
-        aria-labelledby="experience-title"
-      >
-        <div class="section-header">
-          <div>
-            <p class="eyebrow mono">02 / BEYOND THE PAPERS</p>
-            <h2 id="experience-title" class="section-title">
-              Experience &amp; Education
-            </h2>
-          </div>
+    <div
+      id="oa-lightbox"
+      class="oa-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="oa-lightbox-card">
+        <div class="oa-lightbox-top mono">
+          <span id="lightbox-tag">PREPRINT</span>
+          <button id="lightbox-close" class="oa-inline-btn mono" type="button">
+            CLOSE ×
+          </button>
         </div>
-
-        <div class="activity-grid">
-          <div class="activity-col">
-            <h3 class="activity-heading mono">RESEARCH</h3>
-
-            <article class="activity-item">
-              <p class="activity-date mono">MAR 2026 — PRESENT · UCL</p>
-              <h4 class="activity-title">Research Assistant</h4>
-              <p class="activity-org">
-                University College London · Advised by Prof. Jun Wang
-              </p>
-              <p class="activity-desc">
-                Research on LLM agents, benchmark construction, synthetic data,
-                and long-horizon continual learning.
-              </p>
-            </article>
-
-            <article class="activity-item">
-              <p class="activity-date mono">MAY — JUL 2026 · UCL</p>
-              <h4 class="activity-title">Summer Research Studentship</h4>
-              <p class="activity-org">
-                <a
-                  class="inline-link"
-                  href="https://luma-lab.ai/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >LUMA Lab ↗</a
-                >
-                · Advised by Dr. Qiao
-              </p>
-              <p class="activity-desc">
-                Funded undergraduate research studentship on machine learning
-                and agentic systems.
-              </p>
-            </article>
-          </div>
-
-          <div class="activity-col">
-            <h3 class="activity-heading mono">ENGINEERING &amp; INDUSTRY</h3>
-
-            <article class="activity-item">
-              <p class="activity-date mono">AUG — OCT 2025 · LONDON, UK</p>
-              <h4 class="activity-title">Data Analyst Intern</h4>
-              <p class="activity-org">The Ringley Group</p>
-            </article>
-
-            <article class="activity-item">
-              <p class="activity-date mono">JUN — AUG 2025 · HANGZHOU</p>
-              <h4 class="activity-title">Software Engineer Intern</h4>
-              <p class="activity-org">Sunny Optical Technology</p>
-            </article>
-
-            <article class="activity-item">
-              <p class="activity-date mono">2025 · UCL</p>
-              <h4 class="activity-title">IMechE Design Challenge</h4>
-              <p class="activity-org">Team Leader &amp; Model Designer</p>
-              <p class="activity-desc">
-                Led a six-person team from simulation and CAD to a working
-                mechanical prototype with autonomous stop-and-return behavior.
-              </p>
-            </article>
-          </div>
-
-          <div class="activity-col">
-            <h3 class="activity-heading mono">EDUCATION &amp; HONORS</h3>
-
-            <article class="activity-item">
-              <p class="activity-date mono">2024 — 2027 · LONDON, UK</p>
-              <h4 class="activity-title">University College London</h4>
-              <p class="activity-org">BEng Mechanical Engineering</p>
-              <p class="activity-desc">
-                First-year average: 80% (Top 5% of cohort).
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer id="contact" class="site-footer">
-      <div class="container footer-inner">
-        <span class="mono">SITIAN TU · UNIVERSITY COLLEGE LONDON</span>
-        <div class="footer-links mono">
-          <a
-            href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
-            target="_blank"
-            rel="noreferrer"
-            >Google Scholar</a
-          >
-          <a
-            href="https://github.com/Ricky-S-Tu"
-            target="_blank"
-            rel="noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/ricky-tu/"
-            target="_blank"
-            rel="noreferrer"
-            >LinkedIn</a
-          >
-        </div>
-        <a class="mono footer-top" href="#about">BACK TO TOP ↑</a>
+        <h2 id="lightbox-title" class="oa-lightbox-title"></h2>
+        <p id="lightbox-authors" class="oa-lightbox-authors"></p>
+        <p id="lightbox-abstract" class="oa-lightbox-abstract"></p>
+        <div id="lightbox-links" class="oa-pub-actions mono"></div>
       </div>
-    </footer>
+    </div>
 
     <script src="main.js" defer></script>
   </body>
