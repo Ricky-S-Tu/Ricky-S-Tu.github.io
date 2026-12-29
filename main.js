@@ -1,100 +1,102 @@
 (function () {
-  const routes = ["home", "about", "publications", "research", "links"];
-  const splash = document.getElementById("oa-splash");
-  const shell = document.getElementById("oa-shell");
-  const replayBtn = document.getElementById("replay-intro");
+  const routes = ["home", "about", "publications", "contact"];
+  const intro = document.getElementById("intro-overlay");
+  const shell = document.getElementById("site-shell");
+  const replayTrigger = document.getElementById("intro-replay");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function closeMobileDrawer() {
+  function setDrawerOpen(open) {
     if (!mobileMenuBtn || !mobileDrawer) return;
-    mobileMenuBtn.setAttribute("aria-expanded", "false");
-    mobileDrawer.hidden = true;
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    mobileMenuBtn.textContent = open ? "CLOSE" : "MENU";
+    mobileMenuBtn.classList.toggle("is-active", open);
+    mobileDrawer.hidden = !open;
   }
 
   function showRoute(target, updateHash) {
     const route = routes.includes(target) ? target : "home";
-    document.querySelectorAll(".oa-view").forEach((section) => {
-      const match = section.dataset.view === route;
-      section.hidden = !match;
-      section.classList.toggle("is-active", match);
+    document.body.dataset.activeView = route;
+    document.querySelectorAll(".view").forEach((section) => {
+      const active = section.dataset.view === route;
+      section.hidden = !active;
+      section.classList.toggle("is-active", active);
     });
-    document.querySelectorAll("[data-route]").forEach((btn) => {
-      if (btn.classList.contains("oa-nav-chip") || btn.classList.contains("oa-drawer-link")) {
-        btn.classList.toggle("is-active", btn.dataset.route === route);
+    document.querySelectorAll("[data-route]").forEach((el) => {
+      if (el.classList.contains("nav-item") || el.classList.contains("drawer-link")) {
+        el.classList.toggle("is-active", el.dataset.route === route);
       }
     });
-    closeMobileDrawer();
+    setDrawerOpen(false);
     if (updateHash) {
-      const nextHash = route === "home" ? "#home" : `#${route}`;
+      const nextHash = route === "home" ? "" : `#${route}`;
       if (window.location.hash !== nextHash) {
-        window.history.pushState(null, "", nextHash);
+        window.history.pushState(null, "", nextHash || window.location.pathname);
       }
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
   }
 
-  function dismissSplash() {
-    if (!splash || !shell) return;
-    splash.classList.add("is-hidden");
+  function dismissIntro() {
+    if (!intro || !shell) return;
+    intro.classList.add("is-hidden");
     shell.classList.add("is-visible");
   }
 
-  function openSplash() {
-    if (!splash || !shell) return;
-    splash.classList.remove("is-hidden");
+  function openIntro() {
+    if (!intro || !shell) return;
+    intro.classList.remove("is-hidden");
     shell.classList.remove("is-visible");
-    splash.focus();
+    intro.focus();
   }
 
   const initialHash = window.location.hash.replace(/^#/, "");
   if (routes.includes(initialHash) && initialHash !== "home") {
     showRoute(initialHash, false);
-    dismissSplash();
+    dismissIntro();
   } else {
     showRoute("home", false);
   }
 
-  if (splash) {
-    splash.addEventListener("click", dismissSplash);
-    splash.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
+  if (intro) {
+    intro.addEventListener("click", dismissIntro);
+    intro.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
         event.preventDefault();
-        dismissSplash();
+        dismissIntro();
       }
     });
   }
 
-  if (replayBtn) {
-    replayBtn.addEventListener("click", () => {
+  if (replayTrigger) {
+    replayTrigger.addEventListener("click", () => {
       showRoute("home", true);
-      openSplash();
+      openIntro();
     });
   }
 
   document.querySelectorAll("[data-route]").forEach((el) => {
     el.addEventListener("click", () => {
-      dismissSplash();
+      dismissIntro();
       showRoute(el.dataset.route || "home", true);
     });
   });
 
   window.addEventListener("popstate", () => {
     const hash = window.location.hash.replace(/^#/, "") || "home";
-    dismissSplash();
+    dismissIntro();
     showRoute(hash, false);
   });
 
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener("click", () => {
-      const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-      mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
-      mobileDrawer.hidden = expanded;
+      const open = mobileMenuBtn.getAttribute("aria-expanded") !== "true";
+      setDrawerOpen(open);
     });
   }
 
-  document.querySelectorAll(".oa-inline-btn[data-short-label]").forEach((btn) => {
+  document.querySelectorAll(".inline-toggle[data-short-label]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const block = btn.closest("[data-author-block]");
       if (!block) return;
@@ -111,365 +113,477 @@
     });
   });
 
-  const searchInput = document.getElementById("pub-search");
-  const filterButtons = document.querySelectorAll(".oa-strip-btn[data-filter]");
-  const pubCards = Array.from(document.querySelectorAll(".oa-pub-card"));
-  const pubEmpty = document.getElementById("pub-empty");
-  let activeTopic = "all";
-
-  function filterPublications() {
-    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    let count = 0;
-    pubCards.forEach((card) => {
-      const topicOk = activeTopic === "all" || card.dataset.topic === activeTopic;
-      const textOk = query === "" || (card.dataset.search || "").includes(query);
-      const visible = topicOk && textOk;
-      card.hidden = !visible;
-      if (visible) count += 1;
+  document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+    let resetTimer = 0;
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "COPIED";
+        btn.classList.add("is-copied");
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = "COPY";
+          btn.classList.remove("is-copied");
+        }, 1600);
+      } catch (_) {}
     });
-    if (pubEmpty) pubEmpty.hidden = count > 0;
-  }
+  });
 
-  if (searchInput) {
-    searchInput.addEventListener("input", filterPublications);
-  }
-
-  filterButtons.forEach((btn) => {
+  document.querySelectorAll("[data-hero-select]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeTopic = btn.dataset.filter || "all";
-      filterButtons.forEach((item) => {
-        item.classList.toggle("is-active", item === btn);
+      const target = btn.dataset.heroSelect;
+      if (!target) return;
+      document.querySelectorAll("[data-hero-plate]").forEach((img) => {
+        img.classList.toggle("is-active", img.dataset.heroPlate === target);
       });
-      filterPublications();
-    });
-  });
-
-  const lightbox = document.getElementById("oa-lightbox");
-  const lightboxClose = document.getElementById("lightbox-close");
-  const lightboxTag = document.getElementById("lightbox-tag");
-  const lightboxTitle = document.getElementById("lightbox-title");
-  const lightboxAuthors = document.getElementById("lightbox-authors");
-  const lightboxAbstract = document.getElementById("lightbox-abstract");
-  const lightboxLinks = document.getElementById("lightbox-links");
-
-  const paperCatalog = {
-    programbench: {
-      tag: "PREPRINT · arXiv:2612.33947 · DEC 2026",
-      title:
-        "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
-      authors:
-        "Deyao Hong, Yixuan Shi, Yuchun Chen, ..., Sitian Tu, Haonian Ji, Huichi Zhou, ..., Huan-ang Gao (33 authors)",
-      abstract:
-        "Introduces 37 mature real-world applications spanning full-stack web, browser front-ends, desktop documents, desktop media, and terminal TUIs. Coding agents explore each reference application solely through a black-box interface over an 8-hour offline window and rebuild an independent working implementation without source code or hidden tests.",
-      links: [
-        { label: "ARXIV PAPER ↗", href: "https://arxiv.org/abs/2612.33947" },
-        {
-          label: "HF DATASET ↗",
-          href: "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
-        },
-        {
-          label: "GOOGLE SCHOLAR ↗",
-          href: "https://scholar.google.com/citations?user=s4zBu28AAAAJ",
-        },
-      ],
-    },
-    cle: {
-      tag: "PREPRINT · arXiv:2610.33956 · OCT 2026",
-      title:
-        "Continual Learning Exam: Benchmarking Long-Horizon RSI and Experiential Learning in LLM Agents",
-      authors:
-        "Haoyu Zhao, Sitian Tu, Yuxuan Huang, Huichi Zhou, Zhangyue Yin, ..., Huaxiu Yao, Meng Fang, Jun Wang (19 authors)",
-      abstract:
-        "A benchmark of 120 tasks structured into 600 progressive five-level ladders across 12 domains, testing whether LLM agents can extract reusable experience and improve across long-horizon recursive self-improvement episodes.",
-      links: [
-        { label: "ARXIV PAPER ↗", href: "https://arxiv.org/abs/2610.33956" },
-        {
-          label: "HUGGING FACE ↗",
-          href: "https://huggingface.co/Continual-Learning-Exam",
-        },
-        {
-          label: "GOOGLE SCHOLAR ↗",
-          href: "https://scholar.google.com/citations?user=s4zBu28AAAAJ",
-        },
-      ],
-    },
-  };
-
-  function openLightbox(key) {
-    const item = paperCatalog[key];
-    if (!item || !lightbox) return;
-    if (lightboxTag) lightboxTag.textContent = item.tag;
-    if (lightboxTitle) lightboxTitle.textContent = item.title;
-    if (lightboxAuthors) lightboxAuthors.textContent = item.authors;
-    if (lightboxAbstract) lightboxAbstract.textContent = item.abstract;
-    if (lightboxLinks) {
-      lightboxLinks.innerHTML = "";
-      item.links.forEach((entry) => {
-        const a = document.createElement("a");
-        a.className = "oa-action-chip";
-        a.href = entry.href;
-        a.target = "_blank";
-        a.rel = "noreferrer";
-        a.textContent = entry.label;
-        lightboxLinks.appendChild(a);
+      document.querySelectorAll("[data-hero-select]").forEach((item) => {
+        const active = item === btn;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
       });
-    }
-    lightbox.hidden = false;
-  }
-
-  function closeLightbox() {
-    if (lightbox) lightbox.hidden = true;
-  }
-
-  document.querySelectorAll("[data-lightbox]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      openLightbox(trigger.dataset.lightbox || "");
     });
   });
 
-  if (lightboxClose) {
-    lightboxClose.addEventListener("click", closeLightbox);
-  }
-  if (lightbox) {
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) closeLightbox();
-    });
-  }
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeLightbox();
-  });
+  const canvas = document.getElementById("ink-field");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
-  const spiralCanvas = document.getElementById("splash-spiral");
-  if (spiralCanvas) {
-    const ctx = spiralCanvas.getContext("2d");
-    let angle = 0;
-    function resizeSpiral() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      spiralCanvas.width = window.innerWidth * ratio;
-      spiralCanvas.height = window.innerHeight * ratio;
-      if (ctx) ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const perm = new Uint8Array(512);
+  (function buildPermutation() {
+    const p = new Uint8Array(256);
+    for (let i = 0; i < 256; i += 1) p[i] = i;
+    let seed = 133742;
+    for (let i = 255; i > 0; i -= 1) {
+      seed = (seed * 16807) % 2147483647;
+      const j = seed % (i + 1);
+      const tmp = p[i];
+      p[i] = p[j];
+      p[j] = tmp;
     }
-    resizeSpiral();
-    window.addEventListener("resize", resizeSpiral);
+    for (let i = 0; i < 512; i += 1) perm[i] = p[i & 255];
+  })();
 
-    function drawSpiral() {
-      if (ctx && splash && !splash.classList.contains("is-hidden")) {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        ctx.clearRect(0, 0, w, h);
-        const cx = w / 2;
-        const cy = h / 2;
-        const maxR = Math.min(w, h) * 0.34;
-        if (!reducedMotion.matches) angle += 0.004;
-        for (let i = 0; i < 420; i += 1) {
-          const t = i / 420;
-          const theta = i * 0.34 + angle;
-          const r = maxR * Math.pow(t, 0.85);
-          const x = cx + Math.cos(theta) * r;
-          const y = cy + Math.sin(theta) * r;
-          const alpha = 0.14 + (1 - t) * 0.42;
-          ctx.fillStyle = `rgba(18, 18, 18, ${alpha.toFixed(3)})`;
-          ctx.fillRect(x, y, 2, 2);
+  function fade(t) {
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  }
+
+  function lerp(a, b, t) {
+    return a + t * (b - a);
+  }
+
+  function hashVal(ix, iy) {
+    return perm[(perm[ix & 255] + (iy & 255)) & 255] / 255;
+  }
+
+  function valueNoise(x, y) {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const fx = fade(x - ix);
+    const fy = fade(y - iy);
+    const v00 = hashVal(ix, iy);
+    const v10 = hashVal(ix + 1, iy);
+    const v01 = hashVal(ix, iy + 1);
+    const v11 = hashVal(ix + 1, iy + 1);
+    return lerp(lerp(v00, v10, fx), lerp(v01, v11, fx), fy);
+  }
+
+  function fbm(x, y) {
+    let sum = 0;
+    let amp = 0.54;
+    let freq = 1;
+    for (let o = 0; o < 4; o += 1) {
+      sum += valueNoise(x * freq, y * freq) * amp;
+      freq *= 2.04;
+      amp *= 0.48;
+    }
+    return sum;
+  }
+
+  const flock = [
+    { x0: 0.13, y0: 0.24, speed: 0.016, amp: 0.022, scale: 1.55, phase: 0.3, freq: 2.2 },
+    { x0: 0.22, y0: 0.31, speed: 0.0145, amp: 0.018, scale: 1.15, phase: 1.5, freq: 2.5 },
+    { x0: 0.07, y0: 0.36, speed: 0.0135, amp: 0.015, scale: 0.92, phase: 2.6, freq: 2.7 },
+    { x0: 0.80, y0: 0.22, speed: 0.015, amp: 0.020, scale: 1.45, phase: 0.9, freq: 2.1 },
+    { x0: 0.88, y0: 0.29, speed: 0.0135, amp: 0.016, scale: 1.05, phase: 2.2, freq: 2.6 },
+    { x0: 0.75, y0: 0.78, speed: 0.0125, amp: 0.014, scale: 1.0, phase: 3.4, freq: 2.4 },
+  ];
+
+  const rampLight = " ..,:;-";
+  const rampMid = " --==+*";
+  const rampDark = " +*#%@@";
+  const rampSculpt = ".:-=+*#%@";
+  const fontScale = 0.52;
+  const baseFontPx = 10;
+  const rowStep = 10.6;
+  let charStep = 6.0;
+  let width = 0;
+  let height = 0;
+  let cols = 0;
+  let rows = 0;
+  let densityBuf = new Float32Array(0);
+  let sculptBuf = new Float32Array(0);
+  let zBuf = new Float32Array(0);
+  let phase = 0;
+  let pointerX = 0.5;
+  let pointerY = 0.5;
+  let smoothPointerX = 0.5;
+  let smoothPointerY = 0.5;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.ceil(width * dpr);
+    canvas.height = Math.ceil(height * dpr);
+    ctx.setTransform(dpr * fontScale, 0, 0, dpr * fontScale, 0, 0);
+    ctx.font = `${baseFontPx}px "Courier Prime", ui-monospace, monospace`;
+    charStep = ctx.measureText("M").width || 6.0;
+    const vw = width / fontScale;
+    const vh = height / fontScale;
+    cols = Math.ceil(vw / charStep) + 1;
+    rows = Math.ceil(vh / rowStep) + 1;
+    densityBuf = new Float32Array(cols * rows);
+    sculptBuf = new Float32Array(cols * rows);
+    zBuf = new Float32Array(cols * rows);
+    drawFrame(phase);
+  }
+
+  function stampBird(bx, by, scale, flap, aspect) {
+    const wingSpan = Math.round(16 * scale);
+    const bodyLen = Math.round(6 * scale);
+
+    function paintInk(c, r, val, halo) {
+      if (c < 0 || c >= cols || r < 0 || r >= rows) return;
+      const idx = r * cols + c;
+      sculptBuf[idx] = Math.max(sculptBuf[idx], val);
+      if (halo) {
+        for (let dr = -1; dr <= 1; dr += 1) {
+          for (let dc = -2; dc <= 2; dc += 1) {
+            const nc = c + dc;
+            const nr = r + dr;
+            if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
+              densityBuf[nr * cols + nc] *= 0.25;
+            }
+          }
         }
       }
-      window.requestAnimationFrame(drawSpiral);
     }
-    drawSpiral();
+
+    for (let i = -bodyLen; i <= bodyLen + 3; i += 1) {
+      const c = Math.round(bx + i);
+      const r = Math.round(by + (i < 0 ? 0.1 * i : -0.07 * i));
+      const val = i > bodyLen ? 0.78 : 0.99;
+      paintInk(c, r, val, true);
+      if (Math.abs(i) < bodyLen * 0.65) {
+        paintInk(c, r + 1, val * 0.9, false);
+      }
+    }
+
+    for (let s = 1; s <= wingSpan; s += 1) {
+      const u = s / wingSpan;
+      const lift = Math.sin(u * Math.PI * 0.84) * flap * 5.6 * scale;
+      const arch = Math.sin(u * Math.PI) * 1.65 * scale;
+      const sweepX = -u * 4.2 * scale;
+      const thickness = u < 0.55 ? 1 : 0;
+
+      const cLeft = Math.round(bx + sweepX - s * 0.62);
+      const rLeft = Math.round(by - (lift + arch) * aspect);
+      const cRight = Math.round(bx + sweepX + s * 0.45);
+      const rRight = Math.round(by - (lift * 0.74 + arch * 0.62) * aspect - 0.8 * scale * aspect);
+
+      const shade = 0.98 - u * 0.24;
+      paintInk(cLeft, rLeft, shade, true);
+      paintInk(cLeft - 1, rLeft, shade * 0.92, false);
+      if (thickness) paintInk(cLeft, rLeft + 1, shade * 0.85, false);
+
+      paintInk(cRight, rRight, shade * 0.92, true);
+      if (thickness) paintInk(cRight + 1, rRight, shade * 0.82, false);
+    }
   }
 
-  const asciiCanvas = document.getElementById("ascii-backdrop");
-  const asciiToggle = document.getElementById("ascii-toggle");
-  let asciiPaused = reducedMotion.matches;
+  function renderMobius(t, aspect) {
+    const cx = cols * 0.5 + (smoothPointerX - 0.5) * 10;
+    const cy = rows * 0.51 + (smoothPointerY - 0.5) * 6;
+    const scaleX = Math.min(cols * 0.4, (rows / aspect) * 0.6);
+    const scaleY = scaleX * aspect;
 
-  if (asciiCanvas) {
-    const ctx = asciiCanvas.getContext("2d");
-    const glyphs = " .:-=+*#%@";
-    let phase = 0;
-    let pointerX = 0.5;
-    let pointerY = 0.5;
+    const ax = 0.66 + Math.sin(t * 0.31) * 0.16;
+    const ay = t * 0.34;
+    const az = 0.24 + Math.cos(t * 0.23) * 0.08;
 
-    function resizeAscii() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      asciiCanvas.width = window.innerWidth * ratio;
-      asciiCanvas.height = window.innerHeight * ratio;
-      if (ctx) ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const cxA = Math.cos(ax);
+    const sxA = Math.sin(ax);
+    const cyA = Math.cos(ay);
+    const syA = Math.sin(ay);
+    const czA = Math.cos(az);
+    const szA = Math.sin(az);
+
+    const lx = -0.44;
+    const ly = -0.58;
+    const lz = 0.68;
+
+    const uSteps = 520;
+    const vSteps = 56;
+    const majorR = 1.04;
+    const halfW = 0.33;
+
+    for (let iu = 0; iu < uSteps; iu += 1) {
+      const u = (iu / uSteps) * Math.PI * 2;
+      const cu = Math.cos(u);
+      const su = Math.sin(u);
+      const cu2 = Math.cos(u * 0.5);
+      const su2 = Math.sin(u * 0.5);
+
+      for (let iv = 0; iv <= vSteps; iv += 1) {
+        const vNorm = (iv / vSteps) * 2 - 1;
+        const v = vNorm * halfW;
+        const r = majorR + v * cu2;
+
+        const x0 = r * cu;
+        const y0 = r * su;
+        const z0 = v * su2;
+
+        const dxu = -0.5 * v * su2 * cu - r * su;
+        const dyu = -0.5 * v * su2 * su + r * cu;
+        const dzu = 0.5 * v * cu2;
+
+        const dxv = cu2 * cu;
+        const dyv = cu2 * su;
+        const dzv = su2;
+
+        let nx = dyu * dzv - dzu * dyv;
+        let ny = dzu * dxv - dxu * dzv;
+        let nz = dxu * dyv - dyu * dxv;
+        const nLen = Math.hypot(nx, ny, nz) || 1;
+        nx /= nLen;
+        ny /= nLen;
+        nz /= nLen;
+
+        const x1 = x0 * cyA + z0 * syA;
+        const z1 = -x0 * syA + z0 * cyA;
+        const y2 = y0 * cxA - z1 * sxA;
+        const z2 = y0 * sxA + z1 * cxA;
+        const rx = x1 * czA - y2 * szA;
+        const ry = x1 * szA + y2 * czA;
+        const rz = z2;
+
+        const nx1 = nx * cyA + nz * syA;
+        const nz1 = -nx * syA + nz * cyA;
+        const ny2 = ny * cxA - nz1 * sxA;
+        const nz2 = ny * sxA + nz1 * cxA;
+        const rnx = nx1 * czA - ny2 * szA;
+        const rny = nx1 * szA + ny2 * czA;
+        const rnz = nz2;
+
+        const persp = 3.1 / (3.35 - rz);
+        const col = Math.round(cx + rx * persp * scaleX);
+        const row = Math.round(cy + ry * persp * scaleY);
+
+        if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
+        const idx = row * cols + col;
+        if (rz <= zBuf[idx]) continue;
+        zBuf[idx] = rz;
+
+        const flip = rnz < 0 ? -1 : 1;
+        const diff = Math.max(0, (rnx * lx + rny * ly + rnz * lz) * flip);
+        const rim = Math.pow(1 - Math.abs(rnz), 1.65) * 0.44;
+        const edgeBand = Math.abs(vNorm) > 0.89 ? 0.28 : 0;
+        const depthFade = Math.max(0.36, Math.min(1, (rz + 1.45) / 2.45));
+        const ink = Math.min(1, (0.28 + (1 - diff) * 0.56 + rim + edgeBand) * depthFade);
+
+        sculptBuf[idx] = ink;
+        if (col + 1 < cols && rz > zBuf[idx + 1]) {
+          zBuf[idx + 1] = rz - 0.001;
+          sculptBuf[idx + 1] = ink * 0.96;
+        }
+      }
+    }
+  }
+
+  function drawFrame(t) {
+    const vw = width / fontScale;
+    const vh = height / fontScale;
+    ctx.clearRect(0, 0, vw, vh);
+    ctx.font = `${baseFontPx}px "Courier Prime", ui-monospace, monospace`;
+
+    smoothPointerX += (pointerX - smoothPointerX) * 0.08;
+    smoothPointerY += (pointerY - smoothPointerY) * 0.08;
+
+    const total = cols * rows;
+    sculptBuf.fill(0);
+    zBuf.fill(-1e9);
+
+    const stepC = 2;
+    const stepR = 2;
+    const coarseCols = Math.ceil(cols / stepC) + 1;
+    const coarseRows = Math.ceil(rows / stepR) + 1;
+    const coarse = new Float32Array(coarseCols * coarseRows);
+
+    for (let cr = 0; cr < coarseRows; cr += 1) {
+      const ny = (cr * stepR) / rows;
+      for (let cc = 0; cc < coarseCols; cc += 1) {
+        const nx = (cc * stepC) / cols;
+        const wx = fbm(nx * 1.7 + t * 0.09, ny * 2.1 - t * 0.05);
+        const wy = fbm(nx * 2.0 - t * 0.07 + 4.3, ny * 1.7 + t * 0.04 + 1.6);
+        const cloud = fbm(nx * 2.15 + wx * 1.25, ny * 2.45 + wy * 1.1);
+        const ridge = 1 - Math.abs(cloud * 2 - 1);
+        const layered = cloud * 0.62 + ridge * 0.38;
+
+        const norm = Math.max(0, Math.min(1, (layered - 0.36) / 0.36));
+        const smooth = norm * norm * (3 - 2 * norm);
+        const mountain = ny > 0.54 ? Math.pow((ny - 0.54) / 0.46, 1.35) * 0.36 : 0;
+        const horizonBand = Math.exp(-Math.pow((ny - 0.28) * 3.4, 2)) * 0.14;
+        const flank = 0.68 + 0.38 * Math.abs(nx - 0.5) * 2;
+
+        coarse[cr * coarseCols + cc] = Math.max(
+          0,
+          Math.min(0.95, (smooth * 0.78 + mountain + horizonBand) * flank)
+        );
+      }
     }
 
-    resizeAscii();
-    window.addEventListener("resize", resizeAscii);
-    window.addEventListener("pointermove", (event) => {
-      pointerX = event.clientX / Math.max(window.innerWidth, 1);
-      pointerY = event.clientY / Math.max(window.innerHeight, 1);
-    });
+    for (let r = 0; r < rows; r += 1) {
+      const fr = r / stepR;
+      const r0 = Math.floor(fr);
+      const r1 = Math.min(coarseRows - 1, r0 + 1);
+      const ty = fr - r0;
+      const rowBase = r * cols;
+      const cRow0 = r0 * coarseCols;
+      const cRow1 = r1 * coarseCols;
 
-    function drawAscii(t) {
-      if (!ctx) return;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
-      ctx.font = '11px "Courier Prime", monospace';
-      ctx.fillStyle = "rgba(18, 18, 18, 0.28)";
-      const charW = ctx.measureText("M").width || 6.6;
-      const cellH = 13;
-      const cols = Math.ceil(w / charW) + 2;
-      const rows = Math.ceil(h / cellH) + 1;
+      for (let c = 0; c < cols; c += 1) {
+        const fc = c / stepC;
+        const c0 = Math.floor(fc);
+        const c1 = Math.min(coarseCols - 1, c0 + 1);
+        const tx = fc - c0;
+        const top = lerp(coarse[cRow0 + c0], coarse[cRow0 + c1], tx);
+        const bot = lerp(coarse[cRow1 + c0], coarse[cRow1 + c1], tx);
+        densityBuf[rowBase + c] = lerp(top, bot, ty);
+      }
+    }
 
-      for (let r = 0; r < rows; r += 1) {
-        const ny = (r / rows - 0.5) * 2;
-        let line = "";
-        for (let c = 0; c < cols; c += 1) {
-          const nx = (c / cols - 0.5) * 2.2;
-          const distCenter = Math.hypot(nx * 0.65, ny * 0.9);
-          const distCursor = Math.hypot(
-            c / cols - pointerX,
-            (r / rows - pointerY) * 0.8
+    const aspect = charStep / rowStep;
+    renderMobius(t, aspect);
+
+    for (let i = 0; i < flock.length; i += 1) {
+      const b = flock[i];
+      const wrappedX = ((b.x0 + t * b.speed) % 1.24) - 0.12;
+      const ny = b.y0 + Math.sin(t * 0.55 + b.phase) * b.amp;
+      const flap = Math.sin(t * b.freq + b.phase);
+      stampBird(wrappedX * cols, ny * rows, b.scale, flap, aspect);
+    }
+
+    const lightRows = new Array(rows);
+    const midRows = new Array(rows);
+    const darkRows = new Array(rows);
+    const sculptRows = new Array(rows);
+
+    for (let r = 0; r < rows; r += 1) {
+      let lightStr = "";
+      let midStr = "";
+      let darkStr = "";
+      let sculptStr = "";
+      const rowBase = r * cols;
+
+      for (let c = 0; c < cols; c += 1) {
+        const idx = rowBase + c;
+        const sc = sculptBuf[idx];
+
+        if (sc > 0.16) {
+          const si = Math.min(
+            rampSculpt.length - 1,
+            Math.floor(sc * rampSculpt.length)
           );
-          const field =
-            Math.sin(distCenter * 5.2 - t) * 0.36 +
-            Math.cos(nx * 2.4 - ny * 1.9 + t * 0.45) * 0.28 +
-            Math.cos(distCursor * 8.5 - t * 0.9) * 0.16;
-          const contour = Math.max(0.18, 0.88 - distCenter * 0.34);
-          const v = Math.max(0, Math.min(0.999, (field * 0.5 + 0.5) * contour));
-          line += glyphs[Math.floor(v * glyphs.length)];
+          sculptStr += rampSculpt[si];
+          lightStr += " ";
+          midStr += " ";
+          darkStr += " ";
+          continue;
         }
-        ctx.fillText(line, 0, r * cellH + 11);
-      }
-    }
 
-    function syncAsciiToggle() {
-      if (!asciiToggle) return;
-      asciiToggle.textContent = asciiPaused ? "PLAY ASCII" : "PAUSE ASCII";
-      asciiToggle.setAttribute("aria-pressed", String(asciiPaused));
-    }
+        sculptStr += " ";
+        const d = densityBuf[idx];
 
-    if (asciiToggle) {
-      asciiToggle.addEventListener("click", () => {
-        asciiPaused = !asciiPaused;
-        syncAsciiToggle();
-      });
-    }
-
-    syncAsciiToggle();
-    drawAscii(phase);
-    let lastTick = 0;
-    function asciiLoop(now) {
-      if (!asciiPaused && !document.hidden && now - lastTick > 70) {
-        lastTick = now;
-        phase += 0.035;
-        drawAscii(phase);
-      }
-      window.requestAnimationFrame(asciiLoop);
-    }
-    window.requestAnimationFrame(asciiLoop);
-  }
-
-  const heroCanvas = document.getElementById("hero-artwork");
-  if (heroCanvas) {
-    const ctx = heroCanvas.getContext("2d");
-    let tick = 0;
-    let hoverX = 0;
-    let hoverY = 0;
-
-    function resizeHero() {
-      const rect = heroCanvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      heroCanvas.width = rect.width * ratio;
-      heroCanvas.height = rect.height * ratio;
-      if (ctx) ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    }
-
-    const observer = new ResizeObserver(resizeHero);
-    observer.observe(heroCanvas);
-
-    heroCanvas.addEventListener("pointermove", (event) => {
-      const rect = heroCanvas.getBoundingClientRect();
-      hoverX = (event.clientX - rect.left) / rect.width - 0.5;
-      hoverY = (event.clientY - rect.top) / rect.height - 0.5;
-    });
-
-    heroCanvas.addEventListener("pointerleave", () => {
-      hoverX = 0;
-      hoverY = 0;
-    });
-
-    function drawHero() {
-      const rect = heroCanvas.getBoundingClientRect();
-      if (ctx && rect.width > 0 && rect.height > 0) {
-        const w = rect.width;
-        const h = rect.height;
-        if (!reducedMotion.matches && !document.hidden) tick += 0.008;
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "#f5f4ef";
-        ctx.fillRect(0, 0, w, h);
-
-        const cx = w * 0.5 + hoverX * 14;
-        const cy = h * 0.48 + hoverY * 14;
-
-        ctx.strokeStyle = "rgba(18, 18, 18, 0.14)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(cx, 28);
-        ctx.lineTo(cx, h - 28);
-        ctx.moveTo(28, cy);
-        ctx.lineTo(w - 28, cy);
-        ctx.stroke();
-
-        const rings = [0.22, 0.31, 0.39];
-        rings.forEach((factor, idx) => {
-          const rx = w * factor;
-          const ry = rx * (0.48 + idx * 0.14);
-          ctx.beginPath();
-          ctx.ellipse(
-            cx,
-            cy,
-            rx,
-            ry,
-            tick * (idx % 2 === 0 ? 0.25 : -0.18) + idx * 0.55,
-            0,
-            Math.PI * 2
+        if (d < 0.16) {
+          lightStr += " ";
+          midStr += " ";
+          darkStr += " ";
+        } else if (d < 0.46) {
+          const li = Math.min(
+            rampLight.length - 1,
+            Math.floor(((d - 0.16) / 0.3) * rampLight.length)
           );
-          ctx.strokeStyle =
-            idx === 1 ? "rgba(18, 18, 18, 0.55)" : "rgba(18, 18, 18, 0.22)";
-          ctx.stroke();
-        });
-
-        for (let i = 0; i < 360; i += 1) {
-          const phi = Math.acos(1 - (2 * (i + 0.5)) / 360);
-          const theta = Math.PI * (1 + Math.sqrt(5)) * i + tick;
-          const sx = Math.sin(phi) * Math.cos(theta);
-          const sy = Math.cos(phi);
-          const sz = Math.sin(phi) * Math.sin(theta);
-          const radius = Math.min(w, h) * 0.27;
-          const px = cx + sx * radius;
-          const py = cy + sy * radius;
-          const alpha = 0.18 + (sz + 1) * 0.34;
-          const size = sz > 0.35 ? 2.2 : 1.3;
-          ctx.fillStyle = `rgba(18, 18, 18, ${alpha.toFixed(3)})`;
-          ctx.fillRect(px, py, size, size);
+          lightStr += rampLight[li];
+          midStr += " ";
+          darkStr += " ";
+        } else if (d < 0.74) {
+          const mi = Math.min(
+            rampMid.length - 1,
+            Math.floor(((d - 0.46) / 0.28) * rampMid.length)
+          );
+          lightStr += " ";
+          midStr += rampMid[mi];
+          darkStr += " ";
+        } else {
+          const di = Math.min(
+            rampDark.length - 1,
+            Math.floor(((d - 0.74) / 0.26) * rampDark.length)
+          );
+          lightStr += " ";
+          midStr += " ";
+          darkStr += rampDark[di];
         }
-
-        const baseX = w * 0.22;
-        const baseY = h * 0.78;
-        const stepW = w * 0.11;
-        for (let lvl = 0; lvl < 5; lvl += 1) {
-          const x = baseX + lvl * stepW;
-          const barH = 14 + lvl * 14;
-          ctx.fillStyle = lvl === 4 ? "#121212" : "rgba(18, 18, 18, 0.14)";
-          ctx.strokeStyle = "#121212";
-          ctx.fillRect(x, baseY - barH, stepW * 0.74, barH);
-          ctx.strokeRect(x, baseY - barH, stepW * 0.74, barH);
-        }
-
-        ctx.fillStyle = "#121212";
-        ctx.font = '10px "Courier Prime", monospace';
-        ctx.fillText("SITIAN TU / RESEARCH ARCHIVE", 26, h - 22);
-        ctx.fillText("01 — 05", w - 68, h - 22);
       }
-      window.requestAnimationFrame(drawHero);
+
+      lightRows[r] = lightStr;
+      midRows[r] = midStr;
+      darkRows[r] = darkStr;
+      sculptRows[r] = sculptStr;
     }
 
-    resizeHero();
-    drawHero();
+    ctx.fillStyle = "rgba(24, 24, 24, 0.26)";
+    for (let r = 0; r < rows; r += 1) {
+      ctx.fillText(lightRows[r], 0, r * rowStep + baseFontPx);
+    }
+
+    ctx.fillStyle = "rgba(14, 14, 14, 0.46)";
+    for (let r = 0; r < rows; r += 1) {
+      ctx.fillText(midRows[r], 0, r * rowStep + baseFontPx);
+    }
+
+    ctx.fillStyle = "rgba(6, 6, 6, 0.66)";
+    for (let r = 0; r < rows; r += 1) {
+      ctx.fillText(darkRows[r], 0, r * rowStep + baseFontPx);
+    }
+
+    ctx.fillStyle = "rgba(0, 0, 0, 0.88)";
+    for (let r = 0; r < rows; r += 1) {
+      ctx.fillText(sculptRows[r], 0, r * rowStep + baseFontPx);
+    }
   }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", (event) => {
+    pointerX = event.clientX / Math.max(window.innerWidth, 1);
+    pointerY = event.clientY / Math.max(window.innerHeight, 1);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(resize);
+  }
+  resize();
+
+  let lastDraw = 0;
+  function tick(now) {
+    if (!reducedMotion.matches && !document.hidden && now - lastDraw > 58) {
+      lastDraw = now;
+      phase += 0.048;
+      drawFrame(phase);
+    }
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
 })();

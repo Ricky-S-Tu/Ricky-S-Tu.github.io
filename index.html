@@ -3,80 +3,192 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SITIAN TU · AI Agent &amp; Benchmark Researcher</title>
+    <title>SITIAN TU</title>
     <meta
       name="description"
-      content="Sitian Tu — Researcher at University College London working on AI Agents, Benchmarks, and Continual Learning."
+      content="Sitian Tu, researcher at University College London working on autonomous AI agents, benchmarks, and long-horizon continual learning."
     />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Courier+Prime:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..500&family=Courier+Prime:wght@400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">SKIP TO CONTENT</a>
 
     <div
-      id="oa-splash"
-      class="oa-splash"
+      id="intro-overlay"
+      class="intro-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label="Enter Sitian Tu research archive"
+      aria-label="Enter Sitian Tu"
       tabindex="0"
     >
-      <canvas id="splash-spiral" class="splash-spiral" aria-hidden="true"></canvas>
-      <div class="splash-coords mono">
-        <span class="splash-chip">51.5246° N, 0.1340° W</span>
-        <span class="splash-chip splash-chip-center">SITIAN TU · UCL</span>
-        <span class="splash-chip">AI AGENT · BENCHMARK</span>
+      <div class="intro-stage">
+        <span class="intro-coord intro-coord-left">30.2741° N, 120.1551° E</span>
+        <div class="intro-emblem" aria-hidden="true">
+          <svg
+            class="intro-ascii-ring"
+            viewBox="0 0 600 600"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <path
+                id="ascii-orbit"
+                d="M 300,300 m -274,0 a 274,274 0 1,1 548,0 a 274,274 0 1,1 -548,0"
+              />
+            </defs>
+            <text
+              fill="#2b2b2b"
+              font-family="Courier Prime, monospace"
+              font-size="8.5"
+              letter-spacing="11.5"
+            >
+              <textPath href="#ascii-orbit" startOffset="0%">
+                . : + . : . + : . : + . : . + : . : + . : . + : . : + . : . + : . : + . : . + : . : + . : . + : . : + . : . + : . : + . : . + : . : + . : . + : . : + .
+              </textPath>
+            </text>
+          </svg>
+          <img
+            class="intro-labyrinth-img"
+            src="assets/intro-labyrinth.png"
+            alt=""
+            width="1024"
+            height="1024"
+            decoding="sync"
+          />
+          <svg
+            class="intro-inner-orbit"
+            viewBox="0 0 240 240"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="120"
+              cy="120"
+              r="98"
+              fill="none"
+              stroke="#1a1a1a"
+              stroke-width="0.65"
+              stroke-dasharray="2 7"
+              opacity="0.45"
+            />
+            <line
+              x1="120"
+              y1="18"
+              x2="120"
+              y2="27"
+              stroke="#fa0102"
+              stroke-width="1.2"
+            />
+            <line
+              x1="120"
+              y1="213"
+              x2="120"
+              y2="222"
+              stroke="#1a1a1a"
+              stroke-width="0.9"
+              opacity="0.6"
+            />
+          </svg>
+          <img
+            class="intro-center-mark"
+            src="assets/wordmark.svg"
+            alt=""
+          />
+        </div>
+        <span class="intro-coord intro-coord-right">51.5246° N, 0.1340° W</span>
       </div>
-      <button id="splash-enter" class="splash-enter mono" type="button">
-        CLICK TO ENTER ▶︎
-      </button>
     </div>
 
-    <canvas id="ascii-backdrop" class="ascii-backdrop" aria-hidden="true"></canvas>
+    <canvas id="ink-field" class="ink-field" aria-hidden="true"></canvas>
+    <div class="paper-grain" aria-hidden="true"></div>
 
-    <div id="oa-shell" class="oa-shell">
-      <header class="oa-header">
-        <div class="oa-header-desktop">
-          <button class="oa-nav-chip" type="button" data-route="about">
+    <div id="site-shell" class="site-shell">
+      <header class="site-header">
+        <nav class="header-desktop" aria-label="Primary">
+          <button class="nav-item" type="button" data-route="about">
             ABOUT
           </button>
-          <button class="oa-nav-chip" type="button" data-route="publications">
+          <button class="nav-item" type="button" data-route="publications">
             PUBLICATIONS
           </button>
           <button
-            class="oa-wordmark-chip"
+            class="wordmark-btn"
             type="button"
             data-route="home"
-            aria-label="Sitian Tu home"
+            aria-label="Sitian Tu Home"
           >
-            SITIAN TU
+            <svg
+              class="wordmark-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="26.4 -726.5 6611.9 770.5"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="18"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              paint-order="stroke fill"
+              aria-hidden="true"
+            >
+              <path
+                d="M555.1899999999999 -195.0Q555.1899999999999 -95.5 485.56999999999994 -36.75Q415.95 22.0 297.35999999999996 22.0Q244.85 22.0 171.69 6.0Q105.02 -9.0 62.54 -9.0Q59.0 -94.0 48.379999999999995 -179.0Q48.379999999999995 -187.0 66.08 -187.0Q78.47 -187.0 81.42 -179.0Q113.28 -86.0 162.83999999999997 -48.0Q212.39999999999998 -10.0 302.08 -10.0Q373.46999999999997 -10.0 412.705 -45.0Q451.94 -80.0 451.94 -143.0Q451.94 -183.5 417.72 -218.25Q383.5 -253.0 271.99 -308.0Q143.95999999999998 -370.5 104.42999999999998 -414.0Q64.89999999999999 -457.5 64.89999999999999 -510.5Q64.89999999999999 -592.0 135.99499999999998 -648.25Q207.08999999999997 -704.5 316.24 -704.5Q357.53999999999996 -704.5 411.22999999999996 -695.0Q461.38 -686.5 497.96 -686.5Q505.03999999999996 -598.5 516.8399999999999 -531.5Q516.8399999999999 -523.5 501.5 -523.5Q484.97999999999996 -523.5 483.21 -531.5Q463.73999999999995 -606.5 424.21 -639.5Q384.68 -672.5 315.06 -672.5Q248.98 -672.5 210.04 -639.5Q171.1 -606.5 171.1 -550.5Q171.1 -515.0 203.84499999999997 -482.75Q236.58999999999997 -450.5 345.74 -396.5Q474.95 -332.5 515.0699999999999 -289.5Q555.1899999999999 -246.5 555.1899999999999 -195.0Z"
+              />
+              <path
+                d="M1086.2 -8.0Q1086.2 6.0 1076.76 6.0Q1037.23 6.0 982.95 3.0Q931.03 0.0 895.04 0.0Q859.05 0.0 807.13 3.0Q752.26 6.0 712.14 6.0Q702.7 6.0 702.7 -8.0Q702.7 -20.5 712.14 -21.5Q783.53 -28.5 809.1949999999999 -44.0Q834.86 -59.5 834.86 -106.0V-576.5Q834.86 -611.5 824.5350000000001 -625.75Q814.21 -640.0 788.25 -648.25Q762.29 -656.5 712.14 -661.5Q702.7 -661.5 702.7 -675.5Q702.7 -689.5 712.14 -689.5Q752.26 -689.5 807.13 -686.5Q859.05 -683.5 895.04 -683.5Q931.03 -683.5 982.95 -686.5Q1037.23 -689.5 1076.76 -689.5Q1086.2 -689.5 1086.2 -675.5Q1086.2 -661.5 1076.76 -661.5Q1027.2 -656.5 1001.24 -648.25Q975.28 -640.0 965.25 -626.0Q955.22 -612.0 955.22 -576.5V-106.0Q955.22 -71.5 965.25 -57.25Q975.28 -43.0 1000.9449999999999 -34.75Q1026.61 -26.5 1076.17 -21.5Q1086.2 -20.5 1086.2 -8.0Z"
+              />
+              <path
+                d="M2012.21 -525.0Q2012.21 -515.5 1990.9699999999998 -515.5Q1981.5299999999997 -515.5 1979.1699999999998 -522.5Q1953.7999999999997 -593.0 1906.6 -622.25Q1859.3999999999999 -651.5 1766.77 -651.5H1711.31Q1682.3999999999999 -651.5 1671.7799999999997 -643.5Q1661.1599999999999 -635.5 1661.1599999999999 -613.5V-106.0Q1661.1599999999999 -71.5 1671.485 -57.25Q1681.81 -43.0 1708.065 -34.75Q1734.32 -26.5 1783.29 -21.5Q1792.73 -20.5 1792.73 -8.0Q1792.73 6.0 1783.29 6.0Q1743.7599999999998 6.0 1688.8899999999999 3.0Q1636.9699999999998 0.0 1602.1599999999999 0.0Q1566.1699999999998 0.0 1513.6599999999999 3.0Q1458.79 6.0 1419.26 6.0Q1409.82 6.0 1409.82 -8.0Q1409.82 -20.5 1419.26 -21.5Q1490.6499999999999 -28.5 1516.315 -44.0Q1541.98 -59.5 1541.98 -106.0V-613.5Q1541.98 -635.5 1531.36 -643.5Q1520.7399999999998 -651.5 1491.2399999999998 -651.5H1445.2199999999998Q1362.03 -651.5 1294.1799999999998 -615.75Q1226.33 -580.0 1205.6799999999998 -523.0Q1202.73 -515.5 1192.7 -515.5Q1172.6399999999999 -515.5 1172.6399999999999 -526.5Q1205.6799999999998 -602.0 1235.1799999999998 -697.5Q1315.4199999999998 -683.5 1602.1599999999999 -683.5Q1896.57 -683.5 1976.81 -697.5Q1985.07 -632.5 2012.21 -525.0Z"
+              />
+              <path
+                d="M2482.74 -8.0Q2482.74 6.0 2473.2999999999997 6.0Q2433.7699999999995 6.0 2379.49 3.0Q2327.5699999999997 0.0 2291.58 0.0Q2255.5899999999997 0.0 2203.6699999999996 3.0Q2148.7999999999997 6.0 2108.68 6.0Q2099.24 6.0 2099.24 -8.0Q2099.24 -20.5 2108.68 -21.5Q2180.0699999999997 -28.5 2205.7349999999997 -44.0Q2231.3999999999996 -59.5 2231.3999999999996 -106.0V-576.5Q2231.3999999999996 -611.5 2221.075 -625.75Q2210.7499999999995 -640.0 2184.79 -648.25Q2158.83 -656.5 2108.68 -661.5Q2099.24 -661.5 2099.24 -675.5Q2099.24 -689.5 2108.68 -689.5Q2148.7999999999997 -689.5 2203.6699999999996 -686.5Q2255.5899999999997 -683.5 2291.58 -683.5Q2327.5699999999997 -683.5 2379.49 -686.5Q2433.7699999999995 -689.5 2473.2999999999997 -689.5Q2482.74 -689.5 2482.74 -675.5Q2482.74 -661.5 2473.2999999999997 -661.5Q2423.74 -656.5 2397.7799999999997 -648.25Q2371.8199999999997 -640.0 2361.79 -626.0Q2351.7599999999998 -612.0 2351.7599999999998 -576.5V-106.0Q2351.7599999999998 -71.5 2361.79 -57.25Q2371.8199999999997 -43.0 2397.4849999999997 -34.75Q2423.1499999999996 -26.5 2472.7099999999996 -21.5Q2482.74 -20.5 2482.74 -8.0Z"
+              />
+              <path
+                d="M3428.7099999999996 -8.0Q3428.7099999999996 6.0 3419.2699999999995 6.0Q3378.5599999999995 6.0 3327.2299999999996 3.0Q3282.9799999999996 0.0 3251.7099999999996 0.0Q3215.72 0.0 3162.62 3.0Q3106.5699999999997 6.0 3067.0399999999995 6.0Q3057.5999999999995 6.0 3057.5999999999995 -8.0Q3057.5999999999995 -22.0 3064.68 -22.0Q3117.1899999999996 -24.0 3140.2 -33.75Q3163.2099999999996 -43.5 3163.2099999999996 -64.0Q3163.2099999999996 -77.0 3151.41 -105.5L3084.74 -273.0H2841.66L2774.3999999999996 -118.0Q2761.4199999999996 -87.0 2761.4199999999996 -70.0Q2761.4199999999996 -26.0 2856.9999999999995 -22.0Q2864.0799999999995 -22.0 2864.0799999999995 -8.0Q2864.0799999999995 6.0 2854.6399999999994 6.0Q2819.24 6.0 2776.1699999999996 3.0Q2735.4599999999996 0.0 2703.5999999999995 0.0Q2678.2299999999996 0.0 2639.8799999999997 3.0Q2599.7599999999998 6.0 2571.4399999999996 6.0Q2562.5899999999997 6.0 2562.5899999999997 -6.5Q2562.5899999999997 -20.5 2576.16 -21.5Q2625.1299999999997 -25.5 2653.745 -44.5Q2682.3599999999997 -63.5 2713.0399999999995 -122.0L2989.16 -696.5Q2992.7 -704.5 3005.68 -704.5Q3019.8399999999997 -704.5 3023.3799999999997 -697.0L3267.0499999999997 -122.0Q3287.7 -73.5 3322.805 -50.5Q3357.91 -27.5 3416.91 -21.5Q3428.7099999999996 -20.5 3428.7099999999996 -8.0ZM3071.7599999999998 -305.0 2967.9199999999996 -560.5 2855.8199999999997 -305.0Z"
+              />
+              <path
+                d="M4466.33 -674.5Q4466.33 -662.0 4456.889999999999 -661.0Q4383.139999999999 -654.0 4355.705 -638.0Q4328.2699999999995 -622.0 4327.089999999999 -576.5L4314.11 12.0Q4314.11 22.0 4299.95 22.0Q4292.87 22.0 4281.07 14.0L3672.7799999999997 -568.5L3664.5199999999995 -106.0Q3663.9299999999994 -102.0 3663.9299999999994 -98.5Q3663.9299999999994 -60.5 3692.2499999999995 -44.75Q3720.5699999999997 -29.0 3794.3199999999997 -21.5Q3803.7599999999993 -20.5 3803.7599999999993 -8.0Q3803.7599999999993 6.0 3794.3199999999997 6.0Q3763.6399999999994 6.0 3709.9499999999994 3.0Q3659.7999999999997 0.0 3632.6599999999994 0.0Q3603.1599999999994 0.0 3553.0099999999998 3.0Q3504.6299999999997 6.0 3478.0799999999995 6.0Q3468.6399999999994 6.0 3468.6399999999994 -8.0Q3468.6399999999994 -20.5 3479.2599999999998 -21.5Q3552.4199999999996 -29.0 3579.5599999999995 -44.75Q3606.6999999999994 -60.5 3608.4699999999993 -106.0L3629.1199999999994 -576.5V-581.0Q3629.1199999999994 -621.5 3601.3899999999994 -637.5Q3573.6599999999994 -653.5 3498.1399999999994 -661.5Q3489.8799999999997 -661.5 3489.8799999999997 -675.5Q3489.8799999999997 -689.5 3499.3199999999997 -689.5Q3519.9699999999993 -689.5 3557.1399999999994 -686.5Q3590.1799999999994 -683.5 3606.6999999999994 -683.5Q3627.3499999999995 -683.5 3656.2599999999998 -686.5Q3685.7599999999998 -689.5 3706.9999999999995 -689.5L4275.169999999999 -151.0V-576.5Q4275.169999999999 -619.0 4246.554999999999 -636.25Q4217.94 -653.5 4140.65 -661.0Q4131.209999999999 -662.0 4131.209999999999 -674.5Q4131.209999999999 -688.5 4140.65 -688.5Q4172.509999999999 -688.5 4225.61 -686.0Q4275.169999999999 -683.5 4302.3099999999995 -683.5Q4331.8099999999995 -683.5 4381.959999999999 -686.0Q4430.339999999999 -688.5 4456.889999999999 -688.5Q4466.33 -688.5 4466.33 -674.5Z"
+              />
+              <path
+                d="M5691.67 -525.0Q5691.67 -515.5 5670.429999999999 -515.5Q5660.99 -515.5 5658.629999999999 -522.5Q5633.259999999999 -593.0 5586.0599999999995 -622.25Q5538.86 -651.5 5446.23 -651.5H5390.7699999999995Q5361.86 -651.5 5351.24 -643.5Q5340.62 -635.5 5340.62 -613.5V-106.0Q5340.62 -71.5 5350.945 -57.25Q5361.2699999999995 -43.0 5387.525 -34.75Q5413.78 -26.5 5462.75 -21.5Q5472.19 -20.5 5472.19 -8.0Q5472.19 6.0 5462.75 6.0Q5423.219999999999 6.0 5368.349999999999 3.0Q5316.429999999999 0.0 5281.62 0.0Q5245.63 0.0 5193.12 3.0Q5138.25 6.0 5098.719999999999 6.0Q5089.28 6.0 5089.28 -8.0Q5089.28 -20.5 5098.719999999999 -21.5Q5170.11 -28.5 5195.775 -44.0Q5221.44 -59.5 5221.44 -106.0V-613.5Q5221.44 -635.5 5210.82 -643.5Q5200.2 -651.5 5170.7 -651.5H5124.679999999999Q5041.49 -651.5 4973.639999999999 -615.75Q4905.79 -580.0 4885.139999999999 -523.0Q4882.19 -515.5 4872.16 -515.5Q4852.099999999999 -515.5 4852.099999999999 -526.5Q4885.139999999999 -602.0 4914.639999999999 -697.5Q4994.88 -683.5 5281.62 -683.5Q5576.03 -683.5 5656.2699999999995 -697.5Q5664.53 -632.5 5691.67 -525.0Z"
+              />
+              <path
+                d="M6616.2699999999995 -675.5Q6616.2699999999995 -661.5 6606.829999999999 -661.5Q6532.489999999999 -653.5 6507.119999999999 -638.25Q6481.749999999999 -623.0 6481.749999999999 -576.5V-263.0Q6481.749999999999 -129.5 6405.639999999999 -53.75Q6329.529999999999 22.0 6190.879999999999 22.0Q6032.759999999999 22.0 5944.259999999999 -50.25Q5855.759999999999 -122.5 5855.759999999999 -247.0V-576.5Q5855.759999999999 -611.0 5846.025 -625.25Q5836.289999999999 -639.5 5810.329999999999 -648.0Q5784.369999999999 -656.5 5734.219999999999 -661.5Q5724.78 -661.5 5724.78 -675.5Q5724.78 -689.5 5734.219999999999 -689.5Q5773.749999999999 -689.5 5828.03 -686.5Q5879.949999999999 -683.5 5915.94 -683.5Q5951.929999999999 -683.5 6004.44 -686.5Q6059.3099999999995 -689.5 6098.839999999999 -689.5Q6108.279999999999 -689.5 6108.279999999999 -675.5Q6108.279999999999 -661.5 6098.839999999999 -661.5Q6048.69 -656.5 6022.73 -648.25Q5996.7699999999995 -640.0 5986.445 -625.75Q5976.119999999999 -611.5 5976.119999999999 -576.5V-261.0Q5976.119999999999 -138.0 6030.99 -80.5Q6085.86 -23.0 6209.759999999999 -23.0Q6442.8099999999995 -23.0 6442.8099999999995 -273.0V-576.5Q6442.8099999999995 -623.0 6416.554999999999 -638.75Q6390.299999999999 -654.5 6317.73 -661.5Q6308.289999999999 -661.5 6308.289999999999 -675.5Q6308.289999999999 -689.5 6317.73 -689.5Q6344.869999999999 -689.5 6389.119999999999 -686.5Q6434.549999999999 -683.5 6462.869999999999 -683.5Q6491.19 -683.5 6533.669999999999 -686.5Q6577.329999999999 -689.5 6606.829999999999 -689.5Q6616.2699999999995 -689.5 6616.2699999999995 -675.5Z"
+              />
+            </svg>
           </button>
-          <button class="oa-nav-chip" type="button" data-route="research">
-            RESEARCH
+          <button class="nav-item" type="button" data-route="contact">
+            CONTACT
           </button>
-          <button class="oa-nav-chip" type="button" data-route="links">
-            LINKS
-          </button>
-        </div>
+          <a
+            class="nav-item"
+            href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
+            target="_blank"
+            rel="noreferrer"
+          >
+            SCHOLAR ↗
+          </a>
+        </nav>
 
-        <div class="oa-header-mobile">
+        <div class="header-mobile">
           <button
-            class="oa-wordmark-chip"
+            class="wordmark-btn"
             type="button"
             data-route="home"
-            aria-label="Sitian Tu home"
+            aria-label="Sitian Tu Home"
           >
-            SITIAN TU
+            <img
+              class="wordmark-img"
+              src="assets/wordmark.svg"
+              alt="SITIAN TU"
+            />
           </button>
           <button
             id="mobile-menu-btn"
-            class="oa-nav-chip mono"
+            class="nav-item"
             type="button"
             aria-expanded="false"
             aria-controls="mobile-drawer"
@@ -88,152 +200,139 @@
 
       <nav
         id="mobile-drawer"
-        class="oa-mobile-drawer"
+        class="mobile-drawer"
         aria-label="Mobile navigation"
         hidden
       >
-        <button class="oa-drawer-link" type="button" data-route="home">HOME</button>
-        <button class="oa-drawer-link" type="button" data-route="about">ABOUT</button>
-        <button class="oa-drawer-link" type="button" data-route="publications">
+        <button class="drawer-link" type="button" data-route="home">HOME</button>
+        <button class="drawer-link" type="button" data-route="about">ABOUT</button>
+        <button class="drawer-link" type="button" data-route="publications">
           PUBLICATIONS
         </button>
-        <button class="oa-drawer-link" type="button" data-route="research">
-          RESEARCH
+        <button class="drawer-link" type="button" data-route="contact">
+          CONTACT
         </button>
-        <button class="oa-drawer-link" type="button" data-route="links">LINKS</button>
+        <a
+          class="drawer-link"
+          href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
+          target="_blank"
+          rel="noreferrer"
+        >
+          SCHOLAR ↗
+        </a>
       </nav>
 
-      <main id="main" class="oa-main">
+      <main id="main" class="site-main">
         <section
           id="view-home"
-          class="oa-view oa-view-home is-active"
+          class="view view-home is-active"
           data-view="home"
-          aria-label="Featured cover"
+          aria-label="Featured plate"
         >
-          <button
-            id="cover-frame"
-            class="oa-cover-frame"
-            type="button"
-            data-route="publications"
-            aria-label="Enter publications"
-          >
-            <span class="cover-top mono">
-              <span>EDITION 2026</span>
-              <span>51.5246° N, 0.1340° W</span>
-            </span>
-            <span class="cover-stage">
-              <canvas
-                id="hero-artwork"
-                class="hero-artwork"
-                aria-hidden="true"
-              ></canvas>
-            </span>
-            <span class="cover-bottom mono">
-              <span>AI AGENT · BENCHMARK</span>
-              <span class="cover-cta">PUBLICATIONS ▶︎</span>
-            </span>
-          </button>
+          <div class="hero-stage">
+            <button
+              class="hero-plate"
+              type="button"
+              data-route="publications"
+              aria-label="View publications"
+            >
+              <img
+                class="hero-img is-active"
+                data-hero-plate="basalt"
+                src="assets/hero-basalt.jpg"
+                alt="Volcanic basalt gallery still life"
+                width="1080"
+                height="1440"
+                decoding="async"
+              />
+              <img
+                class="hero-img"
+                data-hero-plate="monolith"
+                src="assets/hero-monolith.jpg"
+                alt="Monochrome folded architectural monolith"
+                width="1080"
+                height="1440"
+                decoding="async"
+              />
+              <img
+                class="hero-img"
+                data-hero-plate="spiral"
+                src="assets/hero-spiral.jpg"
+                alt="Concrete spiral skylight architecture"
+                width="1080"
+                height="1440"
+                decoding="async"
+              />
+            </button>
+
+            <div class="hero-switcher" role="group" aria-label="Switch centerpiece artwork">
+              <button
+                class="hero-switch-btn is-active"
+                type="button"
+                data-hero-select="basalt"
+                aria-pressed="true"
+              >
+                01 BASALT
+              </button>
+              <button
+                class="hero-switch-btn"
+                type="button"
+                data-hero-select="monolith"
+                aria-pressed="false"
+              >
+                02 MONOLITH
+              </button>
+              <button
+                class="hero-switch-btn"
+                type="button"
+                data-hero-select="spiral"
+                aria-pressed="false"
+              >
+                03 SPIRAL
+              </button>
+            </div>
+          </div>
         </section>
 
         <section
           id="view-publications"
-          class="oa-view oa-view-inner"
+          class="view view-inner"
           data-view="publications"
           aria-labelledby="pub-heading"
           hidden
         >
-          <div class="oa-inner-wrap">
-            <div class="oa-title-cutout">
-              <span class="mono oa-eyebrow">01 / RESEARCH</span>
-              <h1 id="pub-heading" class="oa-page-title">PUBLICATIONS</h1>
+          <div class="editorial-sheet editorial-sheet-wide">
+            <div class="section-lead">
+              <h1 id="pub-heading" class="micro-heading">
+                SELECTED PUBLICATIONS / 2026
+              </h1>
             </div>
 
-            <div class="oa-controls-strip">
-              <div class="oa-filter-group" role="group" aria-label="Filter topic">
-                <button
-                  class="oa-strip-btn is-active mono"
-                  type="button"
-                  data-filter="all"
+            <ol class="pub-list">
+              <li class="pub-entry">
+                <a
+                  class="pub-plate-link"
+                  href="https://arxiv.org/abs/2612.33947"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="ProgramBench Pro on arXiv"
                 >
-                  ALL (2)
-                </button>
-                <button
-                  class="oa-strip-btn mono"
-                  type="button"
-                  data-filter="coding-agents"
-                >
-                  CODING AGENTS
-                </button>
-                <button
-                  class="oa-strip-btn mono"
-                  type="button"
-                  data-filter="continual-learning"
-                >
-                  CONTINUAL LEARNING
-                </button>
-              </div>
-              <label class="sr-only" for="pub-search">Search publications</label>
-              <input
-                id="pub-search"
-                class="oa-search-input mono"
-                type="search"
-                placeholder="SEARCH TITLE, AUTHOR, ARXIV..."
-                autocomplete="off"
-              />
-            </div>
+                  <img
+                    class="pub-plate"
+                    src="assets/pub-programbench.png"
+                    alt="ProgramBench Pro architectural etching plate"
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                  />
+                </a>
 
-            <ol class="oa-pub-grid" id="pub-list">
-              <li
-                class="oa-pub-card"
-                data-topic="coding-agents"
-                data-search="programbench pro can coding agents rebuild real-world gui applications deyao hong yixuan shi sitian tu huichi zhou arxiv 2612.33947 benchmark gui software"
-              >
-                <button
-                  class="oa-pub-thumb"
-                  type="button"
-                  data-lightbox="programbench"
-                  aria-label="Preview ProgramBench Pro diagram and details"
-                >
-                  <svg
-                    viewBox="0 0 400 260"
-                    class="pub-diagram"
-                    role="img"
-                    aria-label="ProgramBench Pro black-box GUI software reconstruction schematic"
-                  >
-                    <rect width="400" height="260" fill="#f5f4ef" />
-                    <g stroke="#121212" fill="none" stroke-width="1">
-                      <rect x="28" y="34" width="142" height="170" />
-                      <line x1="28" y1="54" x2="170" y2="54" />
-                      <circle cx="38" cy="44" r="2.2" fill="#121212" />
-                      <circle cx="47" cy="44" r="2.2" />
-                      <circle cx="56" cy="44" r="2.2" />
-                      <rect x="42" y="68" width="114" height="50" stroke-dasharray="3 3" />
-                      <rect x="42" y="130" width="52" height="58" />
-                      <rect x="104" y="130" width="52" height="58" />
-                      <path d="M178 119 L222 119" stroke-width="1.2" />
-                      <path d="M216 114 L222 119 L216 124" />
-                      <rect x="230" y="34" width="142" height="170" fill="#efefef" />
-                      <line x1="230" y1="54" x2="372" y2="54" />
-                      <rect x="244" y="68" width="114" height="50" />
-                      <line x1="252" y1="84" x2="334" y2="84" />
-                      <line x1="252" y1="96" x2="318" y2="96" />
-                      <line x1="252" y1="108" x2="342" y2="108" />
-                      <rect x="244" y="130" width="52" height="58" fill="#121212" />
-                      <rect x="306" y="130" width="52" height="58" />
-                    </g>
-                    <g fill="#121212" font-family="Courier Prime, monospace" font-size="9">
-                      <text x="28" y="226">37 REAL-WORLD APPS · 8H EPISODES</text>
-                      <text x="314" y="226">FIG. P1</text>
-                    </g>
-                  </svg>
-                </button>
-
-                <div class="oa-pub-body">
-                  <div class="oa-pub-meta mono">
-                    <span>PREPRINT · arXiv:2612.33947</span>
+                <div class="pub-copy">
+                  <div class="pub-meta">
                     <span>DEC 2026</span>
+                    <span class="meta-accent">ARXIV:2612.33947</span>
                   </div>
-                  <h2 class="oa-pub-title">
+                  <h2 class="pub-title">
                     <a
                       href="https://arxiv.org/abs/2612.33947"
                       target="_blank"
@@ -243,11 +342,11 @@
                       Applications?
                     </a>
                   </h2>
-                  <p class="oa-pub-authors" data-author-block>
+                  <p class="pub-authors" data-author-block>
                     <span class="authors-short">
                       Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang,
-                      Chengxing Xie, ..., <strong>Sitian Tu</strong>, Haonian
-                      Ji, Huichi Zhou, ..., Huan-ang Gao
+                      Chengxing Xie, …, <strong>Sitian Tu</strong>, Haonian Ji,
+                      Huichi Zhou, …, Huan-ang Gao
                     </span>
                     <span class="authors-full" hidden>
                       Deyao Hong, Yixuan Shi, Yuchun Chen, Jiayi Jiang,
@@ -261,7 +360,7 @@
                       Xiao, Huan-ang Gao
                     </span>
                     <button
-                      class="oa-inline-btn mono"
+                      class="inline-toggle"
                       type="button"
                       aria-expanded="false"
                       data-short-label="ALL 33 AUTHORS"
@@ -270,93 +369,59 @@
                       ALL 33 AUTHORS
                     </button>
                   </p>
-                  <p class="oa-pub-desc">
-                    Benchmarks autonomous coding agents on rebuilding 37 mature
-                    full-stack web, desktop, and terminal applications from
-                    scratch through 8-hour black-box exploration episodes.
+                  <p class="pub-abstract">
+                    Evaluates autonomous coding agents tasked with rebuilding 37
+                    mature web, desktop, and terminal applications from scratch
+                    through eight-hour black-box interaction episodes, without
+                    source access or hidden tests.
                   </p>
-                  <div class="oa-pub-actions mono">
+                  <div class="pub-links">
                     <a
-                      class="oa-action-chip"
                       href="https://arxiv.org/abs/2612.33947"
                       target="_blank"
                       rel="noreferrer"
                       >PAPER ↗</a
                     >
                     <a
-                      class="oa-action-chip"
                       href="https://huggingface.co/datasets/Einsia/ProgramBench-Pro"
                       target="_blank"
                       rel="noreferrer"
                       >DATASET ↗</a
                     >
                     <a
-                      class="oa-action-chip"
                       href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
                       target="_blank"
                       rel="noreferrer"
                       >SCHOLAR ↗</a
                     >
-                    <button
-                      class="oa-action-chip"
-                      type="button"
-                      data-lightbox="programbench"
-                    >
-                      PREVIEW ▶︎
-                    </button>
                   </div>
                 </div>
               </li>
 
-              <li
-                class="oa-pub-card"
-                data-topic="continual-learning"
-                data-search="continual learning exam benchmarking long-horizon rsi and experiential learning in llm agents haoyu zhao sitian tu yuxuan huang huichi zhou jun wang arxiv 2610.33956"
-              >
-                <button
-                  class="oa-pub-thumb"
-                  type="button"
-                  data-lightbox="cle"
-                  aria-label="Preview Continual Learning Exam diagram and details"
+              <li class="pub-entry">
+                <a
+                  class="pub-plate-link"
+                  href="https://arxiv.org/abs/2610.33956"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Continual Learning Exam on arXiv"
                 >
-                  <svg
-                    viewBox="0 0 400 260"
-                    class="pub-diagram"
-                    role="img"
-                    aria-label="Continual Learning Exam five-level progressive ladder diagram"
-                  >
-                    <rect width="400" height="260" fill="#f5f4ef" />
-                    <g stroke="#121212" stroke-width="1">
-                      <rect x="44" y="168" width="54" height="36" fill="#efefef" />
-                      <rect x="106" y="142" width="54" height="62" fill="#e5e5e5" />
-                      <rect x="168" y="114" width="54" height="90" fill="#d9d9d9" />
-                      <rect x="230" y="84" width="54" height="120" fill="#c7c7c7" />
-                      <rect x="292" y="52" width="54" height="152" fill="#121212" />
-                      <path
-                        d="M71 154 L133 128 L195 100 L257 70 L319 38"
-                        fill="none"
-                        stroke-dasharray="4 4"
-                      />
-                      <circle cx="319" cy="38" r="4" fill="#121212" />
-                    </g>
-                    <g fill="#121212" font-family="Courier Prime, monospace" font-size="9">
-                      <text x="64" y="190">L1</text>
-                      <text x="126" y="164">L2</text>
-                      <text x="188" y="136">L3</text>
-                      <text x="250" y="106">L4</text>
-                      <text x="312" y="74" fill="#f5f4ef">L5</text>
-                      <text x="44" y="226">120 TASKS · 600 LEVELS · 12 DOMAINS</text>
-                      <text x="314" y="226">FIG. P2</text>
-                    </g>
-                  </svg>
-                </button>
+                  <img
+                    class="pub-plate"
+                    src="assets/pub-cle.png"
+                    alt="Continual Learning Exam five-tier observatory etching plate"
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                  />
+                </a>
 
-                <div class="oa-pub-body">
-                  <div class="oa-pub-meta mono">
-                    <span>PREPRINT · arXiv:2610.33956</span>
-                    <span>OCT 2026 · 4 CITES</span>
+                <div class="pub-copy">
+                  <div class="pub-meta">
+                    <span>OCT 2026</span>
+                    <span class="meta-accent">ARXIV:2610.33956</span>
                   </div>
-                  <h2 class="oa-pub-title">
+                  <h2 class="pub-title">
                     <a
                       href="https://arxiv.org/abs/2610.33956"
                       target="_blank"
@@ -366,10 +431,10 @@
                       Experiential Learning in LLM Agents
                     </a>
                   </h2>
-                  <p class="oa-pub-authors" data-author-block>
+                  <p class="pub-authors" data-author-block>
                     <span class="authors-short">
                       Haoyu Zhao, <strong>Sitian Tu</strong>, Yuxuan Huang,
-                      Huichi Zhou, Zhangyue Yin, Jiahao Huang, ..., Huaxiu Yao,
+                      Huichi Zhou, Zhangyue Yin, Jiahao Huang, …, Huaxiu Yao,
                       Meng Fang, Jun Wang
                     </span>
                     <span class="authors-full" hidden>
@@ -380,7 +445,7 @@
                       Chen, Huaxiu Yao, Meng Fang, Jun Wang
                     </span>
                     <button
-                      class="oa-inline-btn mono"
+                      class="inline-toggle"
                       type="button"
                       aria-expanded="false"
                       data-short-label="ALL 19 AUTHORS"
@@ -389,390 +454,293 @@
                       ALL 19 AUTHORS
                     </button>
                   </p>
-                  <p class="oa-pub-desc">
-                    Evaluates long-horizon recursive self-improvement and
+                  <p class="pub-abstract">
+                    Measures long-horizon recursive self-improvement and
                     experiential learning in LLM agents across 120 tasks and 600
-                    progressive five-level ladders spanning 12 domains.
+                    progressive five-level ladders spanning twelve domains.
                   </p>
-                  <div class="oa-pub-actions mono">
+                  <div class="pub-links">
                     <a
-                      class="oa-action-chip"
                       href="https://arxiv.org/abs/2610.33956"
                       target="_blank"
                       rel="noreferrer"
                       >PAPER ↗</a
                     >
                     <a
-                      class="oa-action-chip"
                       href="https://huggingface.co/Continual-Learning-Exam"
                       target="_blank"
                       rel="noreferrer"
                       >HUGGING FACE ↗</a
                     >
                     <a
-                      class="oa-action-chip"
                       href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
                       target="_blank"
                       rel="noreferrer"
                       >SCHOLAR ↗</a
                     >
-                    <button
-                      class="oa-action-chip"
-                      type="button"
-                      data-lightbox="cle"
-                    >
-                      PREVIEW ▶︎
-                    </button>
                   </div>
                 </div>
               </li>
             </ol>
-
-            <p id="pub-empty" class="oa-empty-strip mono" hidden>
-              NO PUBLICATIONS MATCH THE CURRENT FILTER.
-            </p>
           </div>
         </section>
 
         <section
           id="view-about"
-          class="oa-view oa-view-inner"
+          class="view view-inner"
           data-view="about"
           aria-labelledby="about-heading"
           hidden
         >
-          <div class="oa-inner-wrap oa-about-wrap">
-            <article class="oa-manifesto-card">
-              <p class="mono oa-eyebrow">
-                UNIVERSITY COLLEGE LONDON · 51.5246° N, 0.1340° W
-              </p>
-              <h1 id="about-heading" class="oa-manifesto-title">Sitian Tu</h1>
-              <p class="oa-manifesto-tagline">
-                AI Agents, Benchmarks, and Continual Learning.
+          <article class="editorial-sheet editorial-sheet-wide about-spread">
+            <aside class="about-aside">
+              <p class="micro-heading">PROFILE</p>
+              <dl class="about-colophon">
+                <div class="colophon-row">
+                  <dt>BASE</dt>
+                  <dd>London / Hangzhou</dd>
+                </div>
+                <div class="colophon-row">
+                  <dt>AFFILIATION</dt>
+                  <dd>University College London</dd>
+                </div>
+                <div class="colophon-row">
+                  <dt>ROLE</dt>
+                  <dd>Undergraduate Researcher</dd>
+                </div>
+                <div class="colophon-row">
+                  <dt>FOCUS</dt>
+                  <dd>AI Agents, Benchmarks</dd>
+                </div>
+              </dl>
+            </aside>
+
+            <div class="about-narrative">
+              <h1 id="about-heading" class="micro-heading">
+                ABOUT
+              </h1>
+
+              <p class="about-display">
+                Sitian Tu is an undergraduate researcher at University College
+                London, studying <em>autonomous AI agents</em>,
+                <em>long-horizon continual learning</em>, and
+                <em>real-world software evaluation</em>.
               </p>
 
-              <div class="oa-manifesto-copy">
+              <div class="about-body">
                 <p>
-                  I am an undergraduate researcher at
-                  <strong>University College London (UCL)</strong> and a
-                  Research Assistant advised by <strong>Prof. Jun Wang</strong>.
-                  My research centers on <strong>AI Agent</strong> and
-                  <strong>Benchmark</strong> design—studying how language-model
-                  agents accumulate experience over long horizons, synthesize
-                  training data, and engineer complete software systems.
+                  Currently a Research Assistant at UCL, investigating how
+                  language-model agents accumulate reusable experience across
+                  extended trajectories, synthesize training data, and
+                  reconstruct complex software systems from black-box
+                  observation.
                 </p>
                 <p>
-                  Previously, I received a Summer Research Studentship at
+                  Previously held a Summer Research Studentship at
                   <a
-                    class="oa-text-link"
+                    class="text-link"
                     href="https://luma-lab.ai/"
                     target="_blank"
                     rel="noreferrer"
                     >LUMA Lab</a
-                  >
-                  at UCL, advised by Dr. Qiao.
+                  >, UCL.
                 </p>
               </div>
 
-              <div class="oa-stats-strip" aria-label="Google Scholar statistics">
-                <div class="oa-stat">
-                  <span class="oa-stat-num">2</span>
-                  <span class="oa-stat-label mono">PREPRINTS (2026)</span>
+              <div class="ledger">
+                <div class="ledger-group">
+                  <h2 class="ledger-heading">
+                    <span class="meta-accent">01</span> APPOINTMENTS
+                  </h2>
+                  <ul class="ledger-rows">
+                    <li class="ledger-row">
+                      <span class="ledger-key">2026 / PRESENT</span>
+                      <div class="ledger-val">
+                        <strong>Research Assistant</strong>
+                        <span>University College London</span>
+                      </div>
+                    </li>
+                    <li class="ledger-row">
+                      <span class="ledger-key">MAY / JUL 2026</span>
+                      <div class="ledger-val">
+                        <strong>Summer Research Studentship</strong>
+                        <span>
+                          <a
+                            class="text-link"
+                            href="https://luma-lab.ai/"
+                            target="_blank"
+                            rel="noreferrer"
+                            >LUMA Lab</a
+                          >, UCL
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
-                <div class="oa-stat">
-                  <span class="oa-stat-num">4</span>
-                  <span class="oa-stat-label mono">CITATIONS</span>
+
+                <div class="ledger-group">
+                  <h2 class="ledger-heading">
+                    <span class="meta-accent">02</span> EDUCATION
+                  </h2>
+                  <ul class="ledger-rows">
+                    <li class="ledger-row">
+                      <span class="ledger-key">2024 / 2027</span>
+                      <div class="ledger-val">
+                        <strong>BEng Mechanical Engineering</strong>
+                        <span>University College London</span>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
-                <div class="oa-stat">
-                  <span class="oa-stat-num oa-stat-text">AI Agent · Benchmark</span>
-                  <span class="oa-stat-label mono">GOOGLE SCHOLAR</span>
+
+                <div class="ledger-group">
+                  <h2 class="ledger-heading">
+                    <span class="meta-accent">03</span> RESEARCH DIRECTIONS
+                  </h2>
+                  <ul class="ledger-rows">
+                    <li class="ledger-row">
+                      <span class="ledger-key">AI AGENTS</span>
+                      <div class="ledger-val">
+                        <span>
+                          Long-horizon continual learning, experiential memory
+                          utilization, and recursive self-improvement
+                        </span>
+                      </div>
+                    </li>
+                    <li class="ledger-row">
+                      <span class="ledger-key">BENCHMARKS</span>
+                      <div class="ledger-val">
+                        <span>
+                          Black-box GUI software reconstruction and progressive
+                          multi-level agent evaluation
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
               </div>
+            </div>
+          </article>
+        </section>
 
-              <div class="oa-manifesto-links mono">
+        <section
+          id="view-contact"
+          class="view view-inner"
+          data-view="contact"
+          aria-labelledby="contact-heading"
+          hidden
+        >
+          <article class="editorial-sheet editorial-sheet-contact">
+            <h1 id="contact-heading" class="micro-heading">
+              CONTACT &amp; PROFILES
+            </h1>
+
+            <p class="contact-note">
+              Open to research collaborations on autonomous agents, evaluation
+              benchmarks, and continual learning.
+            </p>
+
+            <ul class="directory-list">
+              <li class="directory-row">
+                <span class="directory-label">ACADEMIC EMAIL</span>
+                <span class="directory-value">
+                  <a href="mailto:ricky.tu.24@ucl.ac.uk"
+                    >ricky.tu.24@ucl.ac.uk</a
+                  >
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy="ricky.tu.24@ucl.ac.uk"
+                  >
+                    COPY
+                  </button>
+                </span>
+              </li>
+              <li class="directory-row">
+                <span class="directory-label">GENERAL EMAIL</span>
+                <span class="directory-value">
+                  <a href="mailto:ricky.s.tu@outlook.com"
+                    >ricky.s.tu@outlook.com</a
+                  >
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy="ricky.s.tu@outlook.com"
+                  >
+                    COPY
+                  </button>
+                </span>
+              </li>
+              <li class="directory-row">
+                <span class="directory-label">GOOGLE SCHOLAR</span>
                 <a
-                  class="oa-action-chip"
+                  class="directory-link"
                   href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
                   target="_blank"
                   rel="noreferrer"
-                  >GOOGLE SCHOLAR ↗</a
                 >
+                  Sitian Tu ↗
+                </a>
+              </li>
+              <li class="directory-row">
+                <span class="directory-label">GITHUB</span>
                 <a
-                  class="oa-action-chip"
+                  class="directory-link"
                   href="https://github.com/Ricky-S-Tu"
                   target="_blank"
                   rel="noreferrer"
-                  >GITHUB ↗</a
                 >
+                  @Ricky-S-Tu ↗
+                </a>
+              </li>
+              <li class="directory-row">
+                <span class="directory-label">HUGGING FACE</span>
                 <a
-                  class="oa-action-chip"
+                  class="directory-link"
                   href="https://huggingface.co/R1ckyTu"
                   target="_blank"
                   rel="noreferrer"
-                  >HUGGING FACE ↗</a
                 >
+                  @R1ckyTu ↗
+                </a>
+              </li>
+              <li class="directory-row">
+                <span class="directory-label">ORCID</span>
                 <a
-                  class="oa-action-chip"
+                  class="directory-link"
                   href="https://orcid.org/0009-0008-6896-1269"
                   target="_blank"
                   rel="noreferrer"
-                  >ORCID ↗</a
                 >
+                  0009-0008-6896-1269 ↗
+                </a>
+              </li>
+              <li class="directory-row">
+                <span class="directory-label">LINKEDIN</span>
                 <a
-                  class="oa-action-chip"
+                  class="directory-link"
                   href="https://www.linkedin.com/in/ricky-tu/"
                   target="_blank"
                   rel="noreferrer"
-                  >LINKEDIN ↗</a
                 >
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section
-          id="view-research"
-          class="oa-view oa-view-inner"
-          data-view="research"
-          aria-labelledby="research-heading"
-          hidden
-        >
-          <div class="oa-inner-wrap">
-            <div class="oa-title-cutout">
-              <span class="mono oa-eyebrow">02 / BEYOND THE PAPERS</span>
-              <h1 id="research-heading" class="oa-page-title">
-                RESEARCH &amp; EDUCATION
-              </h1>
-            </div>
-
-            <div class="oa-three-col">
-              <article class="oa-panel">
-                <h2 class="oa-panel-heading mono">RESEARCH POSITIONS</h2>
-
-                <div class="oa-entry">
-                  <p class="oa-entry-date mono">MAR 2026 — PRESENT · UCL</p>
-                  <h3 class="oa-entry-title">Research Assistant</h3>
-                  <p class="oa-entry-org">
-                    University College London · Prof. Jun Wang
-                  </p>
-                  <p class="oa-entry-desc">
-                    AI agents, benchmark evaluation, synthetic data generation,
-                    and long-horizon continual learning.
-                  </p>
-                </div>
-
-                <div class="oa-entry">
-                  <p class="oa-entry-date mono">MAY — JUL 2026 · UCL</p>
-                  <h3 class="oa-entry-title">Summer Research Studentship</h3>
-                  <p class="oa-entry-org">
-                    <a
-                      class="oa-text-link"
-                      href="https://luma-lab.ai/"
-                      target="_blank"
-                      rel="noreferrer"
-                      >LUMA Lab ↗</a
-                    >
-                    · Dr. Qiao
-                  </p>
-                  <p class="oa-entry-desc">
-                    Undergraduate research studentship investigating agentic
-                    learning systems and evaluation.
-                  </p>
-                </div>
-              </article>
-
-              <article class="oa-panel">
-                <h2 class="oa-panel-heading mono">RESEARCH DIRECTIONS</h2>
-
-                <div class="oa-entry">
-                  <p class="oa-entry-date mono">01 / CORE FOCUS</p>
-                  <h3 class="oa-entry-title">AI Agent</h3>
-                  <p class="oa-entry-desc">
-                    Autonomous software engineering agents, memory and
-                    experience utilization, and recursive self-improvement
-                    across multi-turn trajectories.
-                  </p>
-                </div>
-
-                <div class="oa-entry">
-                  <p class="oa-entry-date mono">02 / CORE FOCUS</p>
-                  <h3 class="oa-entry-title">Benchmark</h3>
-                  <p class="oa-entry-desc">
-                    Designing high-signal, real-world evaluation suites—from
-                    black-box GUI application reconstruction (ProgramBench Pro)
-                    to progressive five-level skill ladders (CLE).
-                  </p>
-                </div>
-              </article>
-
-              <article class="oa-panel">
-                <h2 class="oa-panel-heading mono">EDUCATION &amp; HONORS</h2>
-
-                <div class="oa-entry">
-                  <p class="oa-entry-date mono">2024 — 2027 · LONDON, UK</p>
-                  <h3 class="oa-entry-title">University College London</h3>
-                  <p class="oa-entry-org">BEng Mechanical Engineering</p>
-                  <p class="oa-entry-desc">
-                    First-year average: 80% · Top 5% of cohort.
-                  </p>
-                </div>
-
-                <div class="oa-entry">
-                  <p class="oa-entry-date mono">2025 · UCL</p>
-                  <h3 class="oa-entry-title">IMechE Design Challenge</h3>
-                  <p class="oa-entry-org">Team Leader &amp; Model Designer</p>
-                  <p class="oa-entry-desc">
-                    Led a six-person team from simulation and CAD to a
-                    functioning autonomous stop-and-return prototype.
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="view-links"
-          class="oa-view oa-view-inner"
-          data-view="links"
-          aria-labelledby="links-heading"
-          hidden
-        >
-          <div class="oa-inner-wrap oa-about-wrap">
-            <article class="oa-manifesto-card">
-              <p class="mono oa-eyebrow">03 / DIRECTORY</p>
-              <h1 id="links-heading" class="oa-manifesto-title">
-                Academic &amp; Code Profiles
-              </h1>
-
-              <ul class="oa-directory-list">
-                <li>
-                  <a
-                    href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span class="mono">GOOGLE SCHOLAR</span>
-                    <span class="oa-dir-meta mono">s4zBu28AAAAJ ↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/Ricky-S-Tu"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span class="mono">GITHUB</span>
-                    <span class="oa-dir-meta mono">@Ricky-S-Tu ↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://huggingface.co/R1ckyTu"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span class="mono">HUGGING FACE</span>
-                    <span class="oa-dir-meta mono">@R1ckyTu ↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://orcid.org/0009-0008-6896-1269"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span class="mono">ORCID</span>
-                    <span class="oa-dir-meta mono">0009-0008-6896-1269 ↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/ricky-tu/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span class="mono">LINKEDIN</span>
-                    <span class="oa-dir-meta mono">/in/ricky-tu ↗</span>
-                  </a>
-                </li>
-              </ul>
-            </article>
-          </div>
+                  /in/ricky-tu ↗
+                </a>
+              </li>
+            </ul>
+          </article>
         </section>
       </main>
 
-      <footer class="oa-footer">
-        <div class="oa-footer-inner">
-          <p class="oa-footer-banner mono">
-            SITIAN TU · UNIVERSITY COLLEGE LONDON · AI AGENT &amp; BENCHMARK RESEARCH ARCHIVE.
-          </p>
-          <div class="oa-footer-links mono">
-            <button type="button" data-route="home">HOME</button>
-            <button type="button" data-route="about">ABOUT</button>
-            <button type="button" data-route="publications">PUBLICATIONS</button>
-            <button type="button" data-route="research">RESEARCH</button>
-            <a
-              href="https://scholar.google.com/citations?user=s4zBu28AAAAJ"
-              target="_blank"
-              rel="noreferrer"
-              >GOOGLE SCHOLAR</a
-            >
-            <a
-              href="https://github.com/Ricky-S-Tu"
-              target="_blank"
-              rel="noreferrer"
-              >GITHUB</a
-            >
-            <a
-              href="https://huggingface.co/R1ckyTu"
-              target="_blank"
-              rel="noreferrer"
-              >HUGGING FACE</a
-            >
-            <a
-              href="https://orcid.org/0009-0008-6896-1269"
-              target="_blank"
-              rel="noreferrer"
-              >ORCID</a
-            >
-            <a
-              href="https://www.linkedin.com/in/ricky-tu/"
-              target="_blank"
-              rel="noreferrer"
-              >LINKEDIN</a
-            >
-          </div>
-          <div class="oa-footer-controls mono">
-            <button id="replay-intro" type="button">REPLAY INTRO ▶︎</button>
-            <button id="ascii-toggle" type="button" aria-pressed="false">
-              PAUSE ASCII
-            </button>
-          </div>
-        </div>
+      <footer class="site-footer">
+        <button
+          id="intro-replay"
+          class="footer-coord"
+          type="button"
+          aria-label="Replay intro"
+        >
+          30.2741° N, 120.1551° E / 51.5246° N, 0.1340° W
+        </button>
       </footer>
-    </div>
-
-    <div
-      id="oa-lightbox"
-      class="oa-lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lightbox-title"
-      hidden
-    >
-      <div class="oa-lightbox-card">
-        <div class="oa-lightbox-top mono">
-          <span id="lightbox-tag">PREPRINT</span>
-          <button id="lightbox-close" class="oa-inline-btn mono" type="button">
-            CLOSE ×
-          </button>
-        </div>
-        <h2 id="lightbox-title" class="oa-lightbox-title"></h2>
-        <p id="lightbox-authors" class="oa-lightbox-authors"></p>
-        <p id="lightbox-abstract" class="oa-lightbox-abstract"></p>
-        <div id="lightbox-links" class="oa-pub-actions mono"></div>
-      </div>
     </div>
 
     <script src="main.js" defer></script>
