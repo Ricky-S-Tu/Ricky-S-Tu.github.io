@@ -3,7 +3,6 @@
   const heroPlates = ["basalt", "monolith", "spiral"];
   const intro = document.getElementById("intro-overlay");
   const shell = document.getElementById("site-shell");
-  const replayTrigger = document.getElementById("intro-replay");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
   const toastEl = document.getElementById("site-toast");
@@ -60,7 +59,7 @@
     el.dataset.scrambleText = target;
     const len = target.length;
     const start = performance.now();
-    const duration = 180;
+    const duration = 160;
 
     function step(now) {
       const progress = Math.min(1, (now - start) / duration);
@@ -158,6 +157,7 @@
 
   function openIntro() {
     if (!intro || !shell) return;
+    setDrawerOpen(false);
     intro.classList.remove("is-hidden");
     shell.classList.remove("is-visible");
     intro.focus();
@@ -171,8 +171,84 @@
     showRoute("home", false);
   }
 
+  const introLabyrinth = document.getElementById("intro-labyrinth-img");
+  const introOuterRing = document.getElementById("intro-ascii-ring");
+  const introInnerOrbit = document.getElementById("intro-inner-orbit");
+  const introEmblem = document.getElementById("intro-emblem");
+
+  let labAngle = 0;
+  let outerAngle = 0;
+  let innerAngle = 0;
+  let labSpinVel = 0;
+  let introDragging = false;
+  let introMoved = false;
+  let introDownX = 0;
+  let introDownY = 0;
+  let introPrevTheta = 0;
+  let introLastTime = performance.now();
+
+  function getIntroAngle(clientX, clientY) {
+    const rect = introEmblem
+      ? introEmblem.getBoundingClientRect()
+      : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.5;
+    return Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
+  }
+
+  function wrapAngleDelta(delta) {
+    let d = delta;
+    while (d > 180) d -= 360;
+    while (d < -180) d += 360;
+    return d;
+  }
+
   if (intro) {
-    intro.addEventListener("click", dismissIntro);
+    intro.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 && event.pointerType === "mouse") return;
+      introDragging = true;
+      introMoved = false;
+      introDownX = event.clientX;
+      introDownY = event.clientY;
+      introPrevTheta = getIntroAngle(event.clientX, event.clientY);
+      labSpinVel = 0;
+      if (intro.setPointerCapture) {
+        try {
+          intro.setPointerCapture(event.pointerId);
+        } catch (_) {}
+      }
+    });
+
+    intro.addEventListener("pointermove", (event) => {
+      if (!introDragging) return;
+      const dist = Math.hypot(event.clientX - introDownX, event.clientY - introDownY);
+      if (dist > 6) introMoved = true;
+      const theta = getIntroAngle(event.clientX, event.clientY);
+      const dTheta = wrapAngleDelta(theta - introPrevTheta);
+      introPrevTheta = theta;
+      labAngle += dTheta;
+      outerAngle -= dTheta * 0.68;
+      innerAngle -= dTheta * 1.25;
+      labSpinVel = labSpinVel * 0.45 + dTheta * 0.55;
+    });
+
+    intro.addEventListener("pointerup", (event) => {
+      if (!introDragging) return;
+      introDragging = false;
+      if (intro.releasePointerCapture) {
+        try {
+          intro.releasePointerCapture(event.pointerId);
+        } catch (_) {}
+      }
+      if (!introMoved) {
+        dismissIntro();
+      }
+    });
+
+    intro.addEventListener("pointercancel", () => {
+      introDragging = false;
+    });
+
     intro.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
         event.preventDefault();
@@ -181,17 +257,47 @@
     });
   }
 
-  if (replayTrigger) {
-    replayTrigger.addEventListener("click", () => {
+  function stepIntroTurntable(now) {
+    const dt = Math.min(0.05, (now - introLastTime) / 1000);
+    introLastTime = now;
+    if (intro && !intro.classList.contains("is-hidden") && !reducedMotion.matches) {
+      if (!introDragging) {
+        const idleDeg = 10.0 * dt;
+        labAngle += idleDeg + labSpinVel;
+        outerAngle -= 7.5 * dt + labSpinVel * 0.68;
+        innerAngle -= 15.0 * dt + labSpinVel * 1.25;
+        labSpinVel *= 0.94;
+        if (Math.abs(labSpinVel) < 0.01) labSpinVel = 0;
+      }
+      if (introLabyrinth) introLabyrinth.style.transform = `rotate(${labAngle.toFixed(2)}deg)`;
+      if (introOuterRing) introOuterRing.style.transform = `rotate(${outerAngle.toFixed(2)}deg)`;
+      if (introInnerOrbit) introInnerOrbit.style.transform = `rotate(${innerAngle.toFixed(2)}deg)`;
+    }
+    window.requestAnimationFrame(stepIntroTurntable);
+  }
+  window.requestAnimationFrame(stepIntroTurntable);
+
+  document.querySelectorAll("[data-open-intro]").forEach((btn) => {
+    btn.addEventListener("click", () => {
       showRoute("home", true);
       openIntro();
     });
-  }
+  });
 
   document.querySelectorAll("[data-route]").forEach((el) => {
     el.addEventListener("click", () => {
+      const target = el.dataset.route || "home";
+      if (
+        el.classList.contains("wordmark-btn") &&
+        activeRoute === "home" &&
+        intro &&
+        intro.classList.contains("is-hidden")
+      ) {
+        openIntro();
+        return;
+      }
       dismissIntro();
-      showRoute(el.dataset.route || "home", true);
+      showRoute(target, true);
     });
   });
 
@@ -344,9 +450,9 @@
       },
     },
     {
-      label: "Replay Intro Labyrinth",
+      label: "Return to Intro Labyrinth",
       meta: "INTRO",
-      keywords: "intro splash labyrinth",
+      keywords: "intro splash labyrinth turntable",
       run: () => {
         showRoute("home", true);
         openIntro();
@@ -623,11 +729,10 @@
   });
 
   const cursorEl = document.getElementById("arch-cursor");
-  const cursorTag = document.getElementById("cursor-tag");
   const interactiveSelector = "a, button, input, [role='button']";
   let isDraggingCanvas = false;
 
-  if (cursorEl && cursorTag && finePointer.matches && !reducedMotion.matches) {
+  if (cursorEl && finePointer.matches && !reducedMotion.matches) {
     let cursorActivated = false;
 
     window.addEventListener("pointermove", (event) => {
@@ -639,38 +744,16 @@
       }
       cursorEl.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
 
-      const nx = (event.clientX / Math.max(window.innerWidth, 1)).toFixed(2);
-      const ny = (event.clientY / Math.max(window.innerHeight, 1)).toFixed(2);
-
-      if (isDraggingCanvas) {
+      if (isDraggingCanvas || introDragging) {
         cursorEl.classList.add("is-dragging");
         cursorEl.classList.remove("is-interactive");
-        cursorTag.textContent = "ROTATE";
         return;
       }
 
       cursorEl.classList.remove("is-dragging");
-
-      if (intro && !intro.classList.contains("is-hidden")) {
-        cursorEl.classList.remove("is-interactive");
-        cursorTag.textContent = "ENTER";
-        return;
-      }
-
       const target = event.target instanceof Element ? event.target : null;
-      const labelled = target ? target.closest("[data-cursor-label]") : null;
       const interactive = target ? target.closest(interactiveSelector) : null;
-
-      if (labelled) {
-        cursorEl.classList.add("is-interactive");
-        cursorTag.textContent = labelled.getAttribute("data-cursor-label") || "";
-      } else if (interactive) {
-        cursorEl.classList.add("is-interactive");
-        cursorTag.textContent = "";
-      } else {
-        cursorEl.classList.remove("is-interactive");
-        cursorTag.textContent = `${nx} / ${ny}`;
-      }
+      cursorEl.classList.toggle("is-interactive", Boolean(interactive));
     });
 
     window.addEventListener("pointerdown", () => {
@@ -693,7 +776,7 @@
 
   const canvas = document.getElementById("ink-field");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) return;
 
   const perm = new Uint8Array(512);
@@ -735,7 +818,7 @@
     let sum = 0;
     let amp = 0.54;
     let freq = 1;
-    for (let o = 0; o < 4; o += 1) {
+    for (let o = 0; o < 3; o += 1) {
       sum += valueNoise(x * freq, y * freq) * amp;
       freq *= 2.04;
       amp *= 0.48;
@@ -744,12 +827,12 @@
   }
 
   const flock = [
-    { x0: 0.13, y0: 0.24, speed: 0.016, amp: 0.022, scale: 1.55, phase: 0.3, freq: 2.2 },
-    { x0: 0.22, y0: 0.31, speed: 0.0145, amp: 0.018, scale: 1.15, phase: 1.5, freq: 2.5 },
-    { x0: 0.07, y0: 0.36, speed: 0.0135, amp: 0.015, scale: 0.92, phase: 2.6, freq: 2.7 },
-    { x0: 0.80, y0: 0.22, speed: 0.015, amp: 0.020, scale: 1.45, phase: 0.9, freq: 2.1 },
-    { x0: 0.88, y0: 0.29, speed: 0.0135, amp: 0.016, scale: 1.05, phase: 2.2, freq: 2.6 },
-    { x0: 0.75, y0: 0.78, speed: 0.0125, amp: 0.014, scale: 1.0, phase: 3.4, freq: 2.4 },
+    { x0: 0.13, y0: 0.24, speed: 0.014, amp: 0.02, scale: 1.35, phase: 0.3, freq: 2.2, evadeY: 0, vy: 0 },
+    { x0: 0.22, y0: 0.31, speed: 0.013, amp: 0.017, scale: 1.05, phase: 1.5, freq: 2.5, evadeY: 0, vy: 0 },
+    { x0: 0.07, y0: 0.36, speed: 0.012, amp: 0.014, scale: 0.85, phase: 2.6, freq: 2.7, evadeY: 0, vy: 0 },
+    { x0: 0.80, y0: 0.22, speed: 0.0135, amp: 0.018, scale: 1.25, phase: 0.9, freq: 2.1, evadeY: 0, vy: 0 },
+    { x0: 0.88, y0: 0.29, speed: 0.0125, amp: 0.015, scale: 0.95, phase: 2.2, freq: 2.6, evadeY: 0, vy: 0 },
+    { x0: 0.75, y0: 0.78, speed: 0.0115, amp: 0.013, scale: 0.9, phase: 3.4, freq: 2.4, evadeY: 0, vy: 0 },
   ];
 
   const ripples = [];
@@ -799,21 +882,79 @@
     }
   });
 
-  const rampLight = " ..,:;-";
-  const rampMid = " --==+*";
-  const rampDark = " +*#%@@";
-  const rampSculpt = ".:-=+*#%@";
-  const fontScale = 0.52;
-  const baseFontPx = 10;
-  const rowStep = 10.6;
-  let charStep = 6.0;
+  const tileW = 5;
+  const tileH = 8;
+  const bgR = 235;
+  const bgG = 235;
+  const bgB = 239;
+  const bgPixel32 = (255 << 24) | (bgB << 16) | (bgG << 8) | bgR;
+
+  const glyphPalette = [
+    { ch: ".", alpha: 0.24 },
+    { ch: ",", alpha: 0.28 },
+    { ch: ":", alpha: 0.34 },
+    { ch: ";", alpha: 0.40 },
+    { ch: "-", alpha: 0.48 },
+    { ch: "=", alpha: 0.56 },
+    { ch: "+", alpha: 0.64 },
+    { ch: "*", alpha: 0.72 },
+    { ch: "#", alpha: 0.80 },
+    { ch: "%", alpha: 0.86 },
+    { ch: "@", alpha: 0.92 },
+  ];
+
+  const glyphTiles = [];
+
+  function buildGlyphAtlas() {
+    glyphTiles.length = 0;
+    const superScale = 2;
+    const sw = tileW * superScale;
+    const sh = tileH * superScale;
+    const hiCanvas = document.createElement("canvas");
+    hiCanvas.width = sw;
+    hiCanvas.height = sh;
+    const hiCtx = hiCanvas.getContext("2d");
+
+    const loCanvas = document.createElement("canvas");
+    loCanvas.width = tileW;
+    loCanvas.height = tileH;
+    const loCtx = loCanvas.getContext("2d");
+    if (!hiCtx || !loCtx) return;
+
+    glyphPalette.forEach((spec) => {
+      hiCtx.fillStyle = "#ebebef";
+      hiCtx.fillRect(0, 0, sw, sh);
+      hiCtx.fillStyle = `rgba(0, 0, 0, ${spec.alpha})`;
+      hiCtx.font = `14px "Courier Prime", ui-monospace, monospace`;
+      hiCtx.textBaseline = "middle";
+      hiCtx.textAlign = "center";
+      hiCtx.fillText(spec.ch, sw * 0.5, sh * 0.54);
+
+      loCtx.clearRect(0, 0, tileW, tileH);
+      loCtx.drawImage(hiCanvas, 0, 0, tileW, tileH);
+      const data = loCtx.getImageData(0, 0, tileW, tileH).data;
+      const tile32 = new Uint32Array(tileW * tileH);
+      for (let i = 0; i < tile32.length; i += 1) {
+        const o = i * 4;
+        tile32[i] = (255 << 24) | (data[o + 2] << 16) | (data[o + 1] << 8) | data[o];
+      }
+      glyphTiles.push(tile32);
+    });
+  }
+
   let width = 0;
   let height = 0;
   let cols = 0;
   let rows = 0;
+  let canvasW = 0;
+  let canvasH = 0;
+  let imageData = null;
+  let pixels32 = new Uint32Array(0);
   let densityBuf = new Float32Array(0);
   let sculptBuf = new Float32Array(0);
   let zBuf = new Float32Array(0);
+  let cloudCache = new Float32Array(0);
+  let cloudFrameCounter = 0;
   let phase = 0;
   let pointerX = 0.5;
   let pointerY = 0.5;
@@ -821,56 +962,54 @@
   let smoothPointerY = 0.5;
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = Math.ceil(width * dpr);
-    canvas.height = Math.ceil(height * dpr);
-    ctx.setTransform(dpr * fontScale, 0, 0, dpr * fontScale, 0, 0);
-    ctx.font = `${baseFontPx}px "Courier Prime", ui-monospace, monospace`;
-    charStep = ctx.measureText("M").width || 6.0;
-    const vw = width / fontScale;
-    const vh = height / fontScale;
-    cols = Math.ceil(vw / charStep) + 1;
-    rows = Math.ceil(vh / rowStep) + 1;
+    cols = Math.max(40, Math.ceil(width / tileW));
+    rows = Math.max(24, Math.ceil(height / tileH));
+    canvasW = cols * tileW;
+    canvasH = rows * tileH;
+    canvas.width = canvasW;
+    canvas.height = canvasH;
+    imageData = ctx.createImageData(canvasW, canvasH);
+    pixels32 = new Uint32Array(imageData.data.buffer);
     densityBuf = new Float32Array(cols * rows);
     sculptBuf = new Float32Array(cols * rows);
     zBuf = new Float32Array(cols * rows);
-    drawFrame(phase);
+    cloudCache = new Float32Array(cols * rows);
+    cloudFrameCounter = 0;
+    buildGlyphAtlas();
+    drawFrame(phase, true);
   }
 
-  function renderClouds(t, intensity) {
-    const stepC = 2;
-    const stepR = 2;
-    const coarseCols = Math.ceil(cols / stepC) + 1;
-    const coarseRows = Math.ceil(rows / stepR) + 1;
+  function updateCloudCache(t, intensity) {
+    const coarseCols = 52;
+    const coarseRows = 30;
     const coarse = new Float32Array(coarseCols * coarseRows);
 
     for (let cr = 0; cr < coarseRows; cr += 1) {
-      const ny = (cr * stepR) / rows;
+      const ny = cr / (coarseRows - 1);
       for (let cc = 0; cc < coarseCols; cc += 1) {
-        const nx = (cc * stepC) / cols;
-        const wx = fbm(nx * 1.7 + t * 0.09, ny * 2.1 - t * 0.05);
-        const wy = fbm(nx * 2.0 - t * 0.07 + 4.3, ny * 1.7 + t * 0.04 + 1.6);
-        const cloud = fbm(nx * 2.15 + wx * 1.25, ny * 2.45 + wy * 1.1);
+        const nx = cc / (coarseCols - 1);
+        const wx = fbm(nx * 1.7 + t * 0.08, ny * 2.1 - t * 0.045);
+        const wy = fbm(nx * 2.0 - t * 0.06 + 4.3, ny * 1.7 + t * 0.035 + 1.6);
+        const cloud = fbm(nx * 2.1 + wx * 1.2, ny * 2.4 + wy * 1.05);
         const ridge = 1 - Math.abs(cloud * 2 - 1);
         const layered = cloud * 0.62 + ridge * 0.38;
 
-        const norm = Math.max(0, Math.min(1, (layered - 0.36) / 0.36));
+        const norm = Math.max(0, Math.min(1, (layered - 0.34) / 0.36));
         const smooth = norm * norm * (3 - 2 * norm);
-        const mountain = ny > 0.54 ? Math.pow((ny - 0.54) / 0.46, 1.35) * 0.36 : 0;
-        const horizonBand = Math.exp(-Math.pow((ny - 0.28) * 3.4, 2)) * 0.14;
+        const mountain = ny > 0.54 ? (ny - 0.54) * 0.78 : 0;
         const flank = 0.68 + 0.38 * Math.abs(nx - 0.5) * 2;
 
         coarse[cr * coarseCols + cc] = Math.max(
           0,
-          Math.min(0.95, (smooth * 0.78 + mountain + horizonBand) * flank * intensity)
+          Math.min(0.92, (smooth * 0.78 + mountain) * flank * intensity)
         );
       }
     }
 
     for (let r = 0; r < rows; r += 1) {
-      const fr = r / stepR;
+      const fr = (r / Math.max(1, rows - 1)) * (coarseRows - 1);
       const r0 = Math.floor(fr);
       const r1 = Math.min(coarseRows - 1, r0 + 1);
       const ty = fr - r0;
@@ -879,13 +1018,13 @@
       const cRow1 = r1 * coarseCols;
 
       for (let c = 0; c < cols; c += 1) {
-        const fc = c / stepC;
+        const fc = (c / Math.max(1, cols - 1)) * (coarseCols - 1);
         const c0 = Math.floor(fc);
         const c1 = Math.min(coarseCols - 1, c0 + 1);
         const tx = fc - c0;
         const top = lerp(coarse[cRow0 + c0], coarse[cRow0 + c1], tx);
         const bot = lerp(coarse[cRow1 + c0], coarse[cRow1 + c1], tx);
-        densityBuf[rowBase + c] = lerp(top, bot, ty);
+        cloudCache[rowBase + c] = lerp(top, bot, ty);
       }
     }
   }
@@ -895,14 +1034,14 @@
     const screenRatio = width / Math.max(height, 1);
     for (let k = ripples.length - 1; k >= 0; k -= 1) {
       const rp = ripples[k];
-      rp.age += 0.032;
-      if (rp.age > 1.35) {
+      rp.age += 0.026;
+      if (rp.age > 1.3) {
         ripples.splice(k, 1);
         continue;
       }
-      const radius = rp.age * 0.68;
-      const band = 0.095;
-      const strength = Math.pow(1 - rp.age / 1.35, 1.5) * 0.58;
+      const radius = rp.age * 0.66;
+      const band = 0.09;
+      const strength = (1 - rp.age / 1.3) * 0.58;
       const rMin = Math.max(0, Math.floor((rp.ny - radius - band) * rows));
       const rMax = Math.min(rows - 1, Math.ceil((rp.ny + radius + band) * rows));
       const cMin = Math.max(0, Math.floor((rp.nx - (radius + band) / screenRatio) * cols));
@@ -926,55 +1065,47 @@
   }
 
   function stampBird(bx, by, scale, flap, aspect) {
-    const wingSpan = Math.round(16 * scale);
-    const bodyLen = Math.round(6 * scale);
+    const wingSpan = Math.round(11 * scale);
+    const bodyLen = Math.round(4 * scale);
 
     function paintInk(c, r, val, halo) {
       if (c < 0 || c >= cols || r < 0 || r >= rows) return;
       const idx = r * cols + c;
-      sculptBuf[idx] = Math.max(sculptBuf[idx], val);
+      if (val > sculptBuf[idx]) sculptBuf[idx] = val;
       if (halo) {
         for (let dr = -1; dr <= 1; dr += 1) {
-          for (let dc = -2; dc <= 2; dc += 1) {
+          const nr = r + dr;
+          if (nr < 0 || nr >= rows) continue;
+          const rb = nr * cols;
+          for (let dc = -1; dc <= 1; dc += 1) {
             const nc = c + dc;
-            const nr = r + dr;
-            if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
-              densityBuf[nr * cols + nc] *= 0.25;
-            }
+            if (nc >= 0 && nc < cols) densityBuf[rb + nc] *= 0.25;
           }
         }
       }
     }
 
-    for (let i = -bodyLen; i <= bodyLen + 3; i += 1) {
+    for (let i = -bodyLen; i <= bodyLen + 2; i += 1) {
       const c = Math.round(bx + i);
       const r = Math.round(by + (i < 0 ? 0.1 * i : -0.07 * i));
-      const val = i > bodyLen ? 0.78 : 0.99;
-      paintInk(c, r, val, true);
-      if (Math.abs(i) < bodyLen * 0.65) {
-        paintInk(c, r + 1, val * 0.9, false);
-      }
+      paintInk(c, r, i > bodyLen ? 0.78 : 0.99, true);
     }
 
     for (let s = 1; s <= wingSpan; s += 1) {
       const u = s / wingSpan;
-      const lift = Math.sin(u * Math.PI * 0.84) * flap * 5.6 * scale;
-      const arch = Math.sin(u * Math.PI) * 1.65 * scale;
-      const sweepX = -u * 4.2 * scale;
-      const thickness = u < 0.55 ? 1 : 0;
+      const lift = Math.sin(u * Math.PI * 0.84) * flap * 4.2 * scale;
+      const arch = Math.sin(u * Math.PI) * 1.25 * scale;
+      const sweepX = -u * 3.0 * scale;
 
       const cLeft = Math.round(bx + sweepX - s * 0.62);
       const rLeft = Math.round(by - (lift + arch) * aspect);
       const cRight = Math.round(bx + sweepX + s * 0.45);
-      const rRight = Math.round(by - (lift * 0.74 + arch * 0.62) * aspect - 0.8 * scale * aspect);
+      const rRight = Math.round(by - (lift * 0.74 + arch * 0.62) * aspect - 0.6 * scale * aspect);
 
-      const shade = 0.98 - u * 0.24;
+      const shade = 0.98 - u * 0.26;
       paintInk(cLeft, rLeft, shade, true);
-      paintInk(cLeft - 1, rLeft, shade * 0.92, false);
-      if (thickness) paintInk(cLeft, rLeft + 1, shade * 0.85, false);
-
+      if (u < 0.5) paintInk(cLeft, rLeft + 1, shade * 0.84, false);
       paintInk(cRight, rRight, shade * 0.92, true);
-      if (thickness) paintInk(cRight + 1, rRight, shade * 0.82, false);
     }
   }
 
@@ -984,13 +1115,13 @@
     velRotY *= 0.92;
     velRotX *= 0.92;
 
-    const cx = cols * 0.5 + (smoothPointerX - 0.5) * 10;
-    const cy = rows * 0.51 + (smoothPointerY - 0.5) * 6;
+    const cx = cols * 0.5 + (smoothPointerX - 0.5) * 6;
+    const cy = rows * 0.51 + (smoothPointerY - 0.5) * 4;
     const scaleX = Math.min(cols * 0.4, (rows / aspect) * 0.6);
     const scaleY = scaleX * aspect;
 
-    const ax = 0.66 + Math.sin(t * 0.31) * 0.16 + dragRotX + (smoothPointerY - 0.5) * 0.24;
-    const ay = t * 0.34 + dragRotY + (smoothPointerX - 0.5) * 0.28;
+    const ax = 0.66 + Math.sin(t * 0.31) * 0.16 + dragRotX + (smoothPointerY - 0.5) * 0.22;
+    const ay = t * 0.34 + dragRotY + (smoothPointerX - 0.5) * 0.24;
     const az = 0.24 + Math.cos(t * 0.23) * 0.08;
 
     const cxA = Math.cos(ax), sxA = Math.sin(ax);
@@ -998,8 +1129,8 @@
     const czA = Math.cos(az), szA = Math.sin(az);
     const lx = -0.44, ly = -0.58, lz = 0.68;
 
-    const uSteps = 520;
-    const vSteps = 56;
+    const uSteps = 280;
+    const vSteps = 30;
     const majorR = 1.04;
     const halfW = 0.33;
 
@@ -1051,10 +1182,10 @@
 
         const flip = rnz < 0 ? -1 : 1;
         const diff = Math.max(0, (rnx * lx + rny * ly + rnz * lz) * flip);
-        const rim = Math.pow(1 - Math.abs(rnz), 1.65) * 0.44;
-        const edgeBand = Math.abs(vNorm) > 0.89 ? 0.28 : 0;
+        const edgeRim = (1 - Math.abs(rnz)) * (1 - Math.abs(rnz)) * 0.44;
+        const edgeBand = Math.abs(vNorm) > 0.88 ? 0.26 : 0;
         const depthFade = Math.max(0.36, Math.min(1, (rz + 1.45) / 2.45));
-        const ink = Math.min(1, (0.28 + (1 - diff) * 0.56 + rim + edgeBand) * depthFade);
+        const ink = Math.min(1, (0.28 + (1 - diff) * 0.56 + edgeRim + edgeBand) * depthFade);
 
         sculptBuf[idx] = ink;
         if (col + 1 < cols && rz > zBuf[idx + 1]) {
@@ -1087,14 +1218,14 @@
       return 0.025;
     }
 
-    const uSteps = 120;
-    const vSteps = 96;
+    const uSteps = 84;
+    const vSteps = 64;
 
     for (let iu = 0; iu <= uSteps; iu += 1) {
       const u = -1.0 + (iu / uSteps) * 2.15;
       const halfSpan = mantaHalfSpan(u);
       const isTail = u > 0.55;
-      const vMaxSteps = isTail ? 6 : vSteps;
+      const vMaxSteps = isTail ? 4 : vSteps;
 
       for (let iv = 0; iv <= vMaxSteps; iv += 1) {
         const vNorm = (iv / vMaxSteps) * 2 - 1;
@@ -1148,7 +1279,7 @@
 
         const flip = rnz < 0 ? -1 : 1;
         const diff = Math.max(0, (rnx * lx + rny * ly + rnz * lz) * flip);
-        const rim = Math.pow(1 - Math.abs(rnz), 1.5) * 0.38;
+        const rim = (1 - Math.abs(rnz)) * (1 - Math.abs(rnz)) * 0.38;
         const ink = Math.min(1, 0.34 + (1 - diff) * 0.52 + rim);
         sculptBuf[idx] = ink;
         if (col + 1 < cols && rz > zBuf[idx + 1]) {
@@ -1163,115 +1294,117 @@
     for (let i = 0; i < flock.length; i += 1) {
       const b = flock[i];
       const wrappedX = ((b.x0 + t * b.speed) % 1.24) - 0.12;
-      let ny = b.y0 + Math.sin(t * 0.55 + b.phase) * b.amp;
-      const distPtr = Math.hypot(wrappedX - smoothPointerX, ny - smoothPointerY);
-      if (distPtr < 0.18) {
-        const push = (0.18 - distPtr) * 0.24;
-        ny += ny < smoothPointerY ? -push : push;
+      const baseY = b.y0 + Math.sin(t * 0.55 + b.phase) * b.amp;
+      const currY = baseY + b.evadeY;
+      const dx = wrappedX - smoothPointerX;
+      const dy = currY - smoothPointerY;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < 0.16) {
+        const strength = (0.16 - dist) * 0.018;
+        const pushDir = dy >= 0 ? 1 : -1;
+        b.vy += pushDir * strength;
       }
+      b.vy -= b.evadeY * 0.035;
+      b.vy *= 0.86;
+      b.evadeY = Math.max(-0.14, Math.min(0.14, b.evadeY + b.vy));
+
       const flap = Math.sin(t * b.freq + b.phase);
-      stampBird(wrappedX * cols, ny * rows, b.scale, flap, aspect);
+      stampBird(wrappedX * cols, (baseY + b.evadeY) * rows, b.scale, flap, aspect);
     }
   }
 
-  function drawFrame(t) {
-    const vw = width / fontScale;
-    const vh = height / fontScale;
-    ctx.clearRect(0, 0, vw, vh);
-    ctx.font = `${baseFontPx}px "Courier Prime", ui-monospace, monospace`;
+  function blitAsciiBuffer() {
+    if (!imageData || glyphTiles.length === 0) return;
+    pixels32.fill(bgPixel32);
+    const numTiles = glyphTiles.length;
 
+    for (let r = 0; r < rows; r += 1) {
+      const rowCellBase = r * cols;
+      const pyBase = r * tileH * canvasW;
+      for (let c = 0; c < cols; c += 1) {
+        const idx = rowCellBase + c;
+        const sc = sculptBuf[idx];
+        let tileIdx = -1;
+
+        if (sc > 0.16) {
+          tileIdx = Math.min(numTiles - 1, Math.max(2, Math.floor(sc * numTiles)));
+        } else {
+          const d = densityBuf[idx];
+          if (d >= 0.16) {
+            tileIdx = Math.min(numTiles - 1, Math.floor(((d - 0.16) / 0.84) * (numTiles - 1)));
+          }
+        }
+
+        if (tileIdx < 0) continue;
+        const tile = glyphTiles[tileIdx];
+        const pxBase = pyBase + c * tileW;
+        for (let ty = 0; ty < tileH; ty += 1) {
+          const dst = pxBase + ty * canvasW;
+          const src = ty * tileW;
+          pixels32[dst] = tile[src];
+          pixels32[dst + 1] = tile[src + 1];
+          pixels32[dst + 2] = tile[src + 2];
+          pixels32[dst + 3] = tile[src + 3];
+          pixels32[dst + 4] = tile[src + 4];
+        }
+      }
+    }
+    ctx.putImageData(imageData, 0, 0);
+  }
+
+  function drawFrame(t, forceCloud) {
     smoothPointerX += (pointerX - smoothPointerX) * 0.08;
     smoothPointerY += (pointerY - smoothPointerY) * 0.08;
 
-    densityBuf.fill(0);
+    const cloudIntensity =
+      activeScene === "manta" ? 0.45 : activeScene === "mobius" ? 0.35 : activeScene === "clouds" ? 1.05 : 0.96;
+
+    if (forceCloud || cloudFrameCounter % 3 === 0) {
+      updateCloudCache(t, cloudIntensity);
+    }
+    cloudFrameCounter += 1;
+
+    densityBuf.set(cloudCache);
     sculptBuf.fill(0);
     zBuf.fill(-1e9);
 
-    const aspect = charStep / rowStep;
+    const aspect = tileW / tileH;
 
     if (activeScene === "manta") {
-      renderClouds(t, 0.45);
       renderMantaRay(t, aspect, 0.19 + Math.sin(t * 0.26) * 0.06, 0.46 + Math.cos(t * 0.21) * 0.09, 1.05, 0.48, 0.85);
       renderMantaRay(t + 2.2, aspect, 0.81 + Math.cos(t * 0.22) * 0.06, 0.56 + Math.sin(t * 0.19) * 0.09, 0.82, -2.55, 0.95);
     } else if (activeScene === "clouds") {
-      renderClouds(t, 1.05);
       renderBirds(t, aspect);
     } else if (activeScene === "mobius") {
-      renderClouds(t, 0.35);
       renderMobius(t, aspect);
     } else {
-      renderClouds(t, 0.96);
       renderMobius(t, aspect);
       renderBirds(t, aspect);
     }
 
     applyRipples();
-
-    const lightRows = new Array(rows);
-    const midRows = new Array(rows);
-    const darkRows = new Array(rows);
-    const sculptRows = new Array(rows);
-
-    for (let r = 0; r < rows; r += 1) {
-      let lightStr = "", midStr = "", darkStr = "", sculptStr = "";
-      const rowBase = r * cols;
-
-      for (let c = 0; c < cols; c += 1) {
-        const idx = rowBase + c;
-        const sc = sculptBuf[idx];
-
-        if (sc > 0.16) {
-          sculptStr += rampSculpt[Math.min(rampSculpt.length - 1, Math.floor(sc * rampSculpt.length))];
-          lightStr += " "; midStr += " "; darkStr += " ";
-          continue;
-        }
-
-        sculptStr += " ";
-        const d = densityBuf[idx];
-
-        if (d < 0.16) {
-          lightStr += " "; midStr += " "; darkStr += " ";
-        } else if (d < 0.46) {
-          lightStr += rampLight[Math.min(rampLight.length - 1, Math.floor(((d - 0.16) / 0.3) * rampLight.length))];
-          midStr += " "; darkStr += " ";
-        } else if (d < 0.74) {
-          lightStr += " ";
-          midStr += rampMid[Math.min(rampMid.length - 1, Math.floor(((d - 0.46) / 0.28) * rampMid.length))];
-          darkStr += " ";
-        } else {
-          lightStr += " "; midStr += " ";
-          darkStr += rampDark[Math.min(rampDark.length - 1, Math.floor(((d - 0.74) / 0.26) * rampDark.length))];
-        }
-      }
-
-      lightRows[r] = lightStr;
-      midRows[r] = midStr;
-      darkRows[r] = darkStr;
-      sculptRows[r] = sculptStr;
-    }
-
-    ctx.fillStyle = "rgba(24, 24, 24, 0.26)";
-    for (let r = 0; r < rows; r += 1) ctx.fillText(lightRows[r], 0, r * rowStep + baseFontPx);
-    ctx.fillStyle = "rgba(14, 14, 14, 0.46)";
-    for (let r = 0; r < rows; r += 1) ctx.fillText(midRows[r], 0, r * rowStep + baseFontPx);
-    ctx.fillStyle = "rgba(6, 6, 6, 0.66)";
-    for (let r = 0; r < rows; r += 1) ctx.fillText(darkRows[r], 0, r * rowStep + baseFontPx);
-    ctx.fillStyle = "rgba(0, 0, 0, 0.88)";
-    for (let r = 0; r < rows; r += 1) ctx.fillText(sculptRows[r], 0, r * rowStep + baseFontPx);
+    blitAsciiBuffer();
   }
 
   window.addEventListener("resize", resize);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(resize);
+    document.fonts.ready.then(() => {
+      buildGlyphAtlas();
+      drawFrame(phase, true);
+    });
   }
   resize();
 
   let lastDraw = 0;
   function tick(now) {
-    if (!reducedMotion.matches && !document.hidden && now - lastDraw > 58) {
-      lastDraw = now;
-      phase += 0.048;
-      drawFrame(phase);
+    if (!reducedMotion.matches && !document.hidden) {
+      const interval = activeRoute === "home" || (intro && !intro.classList.contains("is-hidden")) ? 33 : 66;
+      if (now - lastDraw >= interval) {
+        lastDraw = now;
+        phase += interval * 0.0008;
+        drawFrame(phase, false);
+      }
     }
     window.requestAnimationFrame(tick);
   }
