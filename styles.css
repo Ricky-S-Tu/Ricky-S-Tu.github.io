@@ -5,7 +5,7 @@
   --ink-muted: #5e5e63;
   --accent: #fa0102;
   --rule: rgba(0, 0, 0, 0.11);
-  --font-ui: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-ui: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --font-mono: "Courier Prime", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -93,7 +93,6 @@ body {
 
 .intro-coord {
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 10.5px;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -254,7 +253,6 @@ body[data-active-view="contact"] .ink-field {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 10.5px;
   font-weight: 400;
   letter-spacing: 0.16em;
@@ -337,7 +335,6 @@ body[data-active-view="contact"] .ink-field {
   padding: 0.35rem 0.75rem;
   color: var(--ink);
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.2em;
@@ -431,7 +428,6 @@ body[data-active-view="contact"] .ink-field {
   border: 0;
   padding: 4px 2px;
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 9.5px;
   letter-spacing: 0.16em;
   color: var(--ink-muted);
@@ -487,7 +483,6 @@ body[data-active-view="contact"] .ink-field {
 .micro-heading {
   margin: 0;
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 10.5px;
   font-weight: 400;
   letter-spacing: 0.18em;
@@ -543,7 +538,6 @@ body[data-active-view="contact"] .ink-field {
   align-items: center;
   gap: 1.5rem;
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 10px;
   letter-spacing: 0.16em;
   color: var(--ink-muted);
@@ -590,7 +584,6 @@ body[data-active-view="contact"] .ink-field {
   margin-left: 8px;
   color: var(--ink);
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 9.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -619,7 +612,6 @@ body[data-active-view="contact"] .ink-field {
 
 .pub-links a {
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 10px;
   letter-spacing: 0.16em;
   color: var(--ink);
@@ -663,7 +655,6 @@ body[data-active-view="contact"] .ink-field {
 
 .colophon-row dt {
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 9px;
   letter-spacing: 0.16em;
   color: var(--ink-muted);
@@ -682,18 +673,13 @@ body[data-active-view="contact"] .ink-field {
 }
 
 .about-display {
-  margin: 22px 0 26px;
+  margin: 22px 0 24px;
   font-family: var(--font-body);
-  font-size: clamp(22px, 2.35vw, 28px);
-  font-weight: 300;
-  line-height: 1.42;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.about-display em {
-  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 25px);
   font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .about-body p {
@@ -736,7 +722,6 @@ body[data-active-view="contact"] .ink-field {
   align-items: baseline;
   gap: 10px;
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 9.5px;
   font-weight: 400;
   letter-spacing: 0.18em;
@@ -761,7 +746,6 @@ body[data-active-view="contact"] .ink-field {
 
 .ledger-key {
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 9.5px;
   letter-spacing: 0.15em;
   color: var(--ink-muted);
@@ -811,7 +795,6 @@ body[data-active-view="contact"] .ink-field {
 
 .directory-label {
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 10px;
   letter-spacing: 0.16em;
   color: var(--ink-muted);
@@ -849,7 +832,6 @@ body[data-active-view="contact"] .ink-field {
   border: 0;
   padding: 0;
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 9.5px;
   letter-spacing: 0.15em;
   color: var(--ink-muted);
@@ -877,7 +859,6 @@ body[data-active-view="contact"] .ink-field {
   border: 0;
   padding: 4px 8px;
   font-family: var(--font-ui);
-  font-variation-settings: "wdth" 118;
   font-size: 9px;
   letter-spacing: 0.18em;
   color: var(--ink-muted);
