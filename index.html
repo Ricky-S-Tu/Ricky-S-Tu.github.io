@@ -20,6 +20,14 @@
   <body>
     <a class="skip-link" href="#main">SKIP TO CONTENT</a>
 
+    <div id="arch-cursor" class="arch-cursor" aria-hidden="true">
+      <div class="cursor-cross">
+        <span class="cursor-h"></span>
+        <span class="cursor-v"></span>
+      </div>
+      <span id="cursor-tag" class="cursor-tag">ENTER</span>
+    </div>
+
     <div
       id="intro-overlay"
       class="intro-overlay"
@@ -234,6 +242,7 @@
               class="hero-plate"
               type="button"
               data-route="publications"
+              data-cursor-label="WORKS ↗"
               aria-label="View publications"
             >
               <img
@@ -270,6 +279,7 @@
                 class="hero-switch-btn is-active"
                 type="button"
                 data-hero-select="basalt"
+                data-scramble
                 aria-pressed="true"
               >
                 01 BASALT
@@ -278,6 +288,7 @@
                 class="hero-switch-btn"
                 type="button"
                 data-hero-select="monolith"
+                data-scramble
                 aria-pressed="false"
               >
                 02 MONOLITH
@@ -286,6 +297,7 @@
                 class="hero-switch-btn"
                 type="button"
                 data-hero-select="spiral"
+                data-scramble
                 aria-pressed="false"
               >
                 03 SPIRAL
@@ -303,18 +315,19 @@
         >
           <div class="editorial-sheet editorial-sheet-wide">
             <div class="section-lead">
-              <h1 id="pub-heading" class="micro-heading">
+              <h1 id="pub-heading" class="micro-heading" data-scramble-view>
                 SELECTED PUBLICATIONS / 2026
               </h1>
             </div>
 
             <ol class="pub-list">
-              <li class="pub-entry">
+              <li class="pub-entry" id="pub-programbench">
                 <a
                   class="pub-plate-link"
                   href="https://arxiv.org/abs/2612.33947"
                   target="_blank"
                   rel="noreferrer"
+                  data-cursor-label="ARXIV ↗"
                   aria-label="ProgramBench Pro on arXiv"
                 >
                   <img
@@ -330,7 +343,7 @@
                 <div class="pub-copy">
                   <div class="pub-meta">
                     <span>DEC 2026</span>
-                    <span class="meta-accent">ARXIV:2612.33947</span>
+                    <span class="meta-accent" data-scramble>ARXIV:2612.33947</span>
                   </div>
                   <h2 class="pub-title">
                     <a
@@ -394,16 +407,25 @@
                       rel="noreferrer"
                       >SCHOLAR ↗</a
                     >
+                    <button
+                      class="pub-action-btn"
+                      type="button"
+                      data-bibtex="programbench"
+                      data-cursor-label="COPY"
+                    >
+                      BIBTEX
+                    </button>
                   </div>
                 </div>
               </li>
 
-              <li class="pub-entry">
+              <li class="pub-entry" id="pub-cle">
                 <a
                   class="pub-plate-link"
                   href="https://arxiv.org/abs/2610.33956"
                   target="_blank"
                   rel="noreferrer"
+                  data-cursor-label="ARXIV ↗"
                   aria-label="Continual Learning Exam on arXiv"
                 >
                   <img
@@ -419,7 +441,7 @@
                 <div class="pub-copy">
                   <div class="pub-meta">
                     <span>OCT 2026</span>
-                    <span class="meta-accent">ARXIV:2610.33956</span>
+                    <span class="meta-accent" data-scramble>ARXIV:2610.33956</span>
                   </div>
                   <h2 class="pub-title">
                     <a
@@ -478,6 +500,14 @@
                       rel="noreferrer"
                       >SCHOLAR ↗</a
                     >
+                    <button
+                      class="pub-action-btn"
+                      type="button"
+                      data-bibtex="cle"
+                      data-cursor-label="COPY"
+                    >
+                      BIBTEX
+                    </button>
                   </div>
                 </div>
               </li>
@@ -494,11 +524,15 @@
         >
           <article class="editorial-sheet editorial-sheet-wide about-spread">
             <aside class="about-aside">
-              <p class="micro-heading">PROFILE</p>
+              <p class="micro-heading" data-scramble-view>PROFILE</p>
               <dl class="about-colophon">
                 <div class="colophon-row">
                   <dt>BASE</dt>
                   <dd>London</dd>
+                </div>
+                <div class="colophon-row">
+                  <dt>LOCAL TIME</dt>
+                  <dd id="london-clock" class="clock-readout">--:--:--</dd>
                 </div>
                 <div class="colophon-row">
                   <dt>AFFILIATION</dt>
@@ -512,27 +546,38 @@
                   <dt>FOCUS</dt>
                   <dd>AI Agents, Benchmarks</dd>
                 </div>
+                <div class="colophon-row">
+                  <dt>STATUS</dt>
+                  <dd>
+                    <button
+                      class="status-link"
+                      type="button"
+                      data-route="contact"
+                    >
+                      <span class="status-dot" aria-hidden="true"></span>
+                      Open to collaborate
+                    </button>
+                  </dd>
+                </div>
               </dl>
             </aside>
 
             <div class="about-narrative">
-              <h1 id="about-heading" class="micro-heading">
+              <h1 id="about-heading" class="micro-heading" data-scramble-view>
                 ABOUT
               </h1>
 
               <p class="about-display">
-                Sitian Tu is an undergraduate researcher at University College
-                London, studying autonomous AI agents, long-horizon continual
-                learning, and real-world software evaluation.
+                I study how language-model agents learn from experience over
+                long horizons, and how to build benchmarks hard enough to
+                measure when they actually do.
               </p>
 
               <div class="about-body">
                 <p>
-                  Currently a Research Assistant at UCL, investigating how
-                  language-model agents accumulate reusable experience across
-                  extended trajectories, synthesize training data, and
-                  reconstruct complex software systems from black-box
-                  observation.
+                  Currently a Research Assistant at University College London,
+                  working on autonomous software engineering, synthetic training
+                  data, and continual agent improvement.
                 </p>
                 <p>
                   Previously held a Summer Research Studentship at
@@ -597,23 +642,39 @@
                     <span class="meta-accent">03</span> RESEARCH DIRECTIONS
                   </h2>
                   <ul class="ledger-rows">
-                    <li class="ledger-row">
-                      <span class="ledger-key">AI AGENTS</span>
-                      <div class="ledger-val">
-                        <span>
-                          Long-horizon continual learning, experiential memory
-                          utilization, and recursive self-improvement
+                    <li class="ledger-row ledger-row-link">
+                      <button
+                        class="ledger-jump"
+                        type="button"
+                        data-jump-pub="pub-cle"
+                        data-cursor-label="VIEW PAPER ↗"
+                      >
+                        <span class="ledger-key">AI AGENTS</span>
+                        <span class="ledger-val">
+                          <span>
+                            Long-horizon continual learning, experiential memory
+                            utilization, and recursive self-improvement
+                          </span>
+                          <span class="ledger-ref">CONTINUAL LEARNING EXAM ↗</span>
                         </span>
-                      </div>
+                      </button>
                     </li>
-                    <li class="ledger-row">
-                      <span class="ledger-key">BENCHMARKS</span>
-                      <div class="ledger-val">
-                        <span>
-                          Black-box GUI software reconstruction and progressive
-                          multi-level agent evaluation
+                    <li class="ledger-row ledger-row-link">
+                      <button
+                        class="ledger-jump"
+                        type="button"
+                        data-jump-pub="pub-programbench"
+                        data-cursor-label="VIEW PAPER ↗"
+                      >
+                        <span class="ledger-key">BENCHMARKS</span>
+                        <span class="ledger-val">
+                          <span>
+                            Black-box GUI software reconstruction and progressive
+                            multi-level agent evaluation
+                          </span>
+                          <span class="ledger-ref">PROGRAMBENCH PRO ↗</span>
                         </span>
-                      </div>
+                      </button>
                     </li>
                   </ul>
                 </div>
@@ -630,7 +691,7 @@
           hidden
         >
           <article class="editorial-sheet editorial-sheet-contact">
-            <h1 id="contact-heading" class="micro-heading">
+            <h1 id="contact-heading" class="micro-heading" data-scramble-view>
               CONTACT &amp; PROFILES
             </h1>
 
@@ -650,6 +711,7 @@
                     class="copy-btn"
                     type="button"
                     data-copy="ricky.tu.24@ucl.ac.uk"
+                    data-cursor-label="COPY"
                   >
                     COPY
                   </button>
@@ -665,6 +727,7 @@
                     class="copy-btn"
                     type="button"
                     data-copy="ricky.s.tu@outlook.com"
+                    data-cursor-label="COPY"
                   >
                     COPY
                   </button>
@@ -739,8 +802,43 @@
         >
           30.2741° N, 120.1551° E / 51.5246° N, 0.1340° W
         </button>
+        <button
+          id="cmd-trigger"
+          class="footer-cmd"
+          type="button"
+          aria-label="Open command palette"
+        >
+          CMD K
+        </button>
       </footer>
     </div>
+
+    <div
+      id="cmd-palette"
+      class="cmd-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      hidden
+    >
+      <div class="cmd-panel">
+        <div class="cmd-input-row">
+          <span class="cmd-prompt">&gt;</span>
+          <input
+            id="cmd-input"
+            class="cmd-input"
+            type="text"
+            placeholder="TYPE A COMMAND OR SCENE (MANTA, MOBIUS, CLOUDS)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="cmd-close" class="cmd-esc" type="button">ESC</button>
+        </div>
+        <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+      </div>
+    </div>
+
+    <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
     <script src="main.js" defer></script>
   </body>
