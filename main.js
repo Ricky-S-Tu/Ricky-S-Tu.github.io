@@ -12,7 +12,7 @@
     programbench:
       "@article{hong2026programbench,\n" +
       "  title={ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?},\n" +
-      "  author={Hong, Deyao and Shi, Yixuan and Chen, Yuchun and Jiang, Jiayi and Xie, Chengxing and Tu, Sitian and Ji, Haonian and Zhou, Huichi and Gao, Huan-ang and others},\n" +
+      "  author={Hong, Deyao and Shi, Yixuan and Chen, Yuchun and Jiang, Jiayi and Xie, Chengxing and Tu, Sitian and Ji, Haonian and Zhou, Huichi and Wang, Hongning and Gao, Huan-ang and others},\n" +
       "  journal={arXiv preprint arXiv:2612.33947},\n" +
       "  year={2026}\n" +
       "}",
