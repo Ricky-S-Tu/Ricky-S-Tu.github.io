@@ -53,95 +53,6 @@ body {
   top: 1rem;
 }
 
-.arch-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  margin-left: -4.5px;
-  margin-top: -4.5px;
-  z-index: 600;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform, opacity;
-  transition: opacity 180ms ease;
-}
-
-.arch-cursor.is-visible {
-  opacity: 1;
-}
-
-.cursor-h,
-.cursor-v {
-  position: absolute;
-  background-color: var(--ink);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
-}
-
-.cursor-h {
-  left: 0;
-  top: 4px;
-  width: 9px;
-  height: 1px;
-}
-
-.cursor-v {
-  top: 0;
-  left: 4px;
-  width: 1px;
-  height: 9px;
-}
-
-.arch-cursor.is-interactive .cursor-h {
-  background-color: var(--accent);
-  transform: rotate(45deg) scaleX(1.15);
-}
-
-.arch-cursor.is-interactive .cursor-v {
-  background-color: var(--accent);
-  transform: rotate(45deg) scaleY(1.15);
-}
-
-.arch-cursor.is-dragging .cursor-h {
-  background-color: var(--accent);
-  transform: scaleX(1.45);
-}
-
-.arch-cursor.is-dragging .cursor-v {
-  background-color: var(--accent);
-  transform: scaleY(1.45);
-}
-
-.arch-cursor.is-pressed .cursor-h {
-  transform: scaleX(0.76);
-}
-
-.arch-cursor.is-pressed .cursor-v {
-  transform: scaleY(0.76);
-}
-
-.arch-cursor.is-interactive.is-pressed .cursor-h {
-  transform: rotate(45deg) scaleX(0.84);
-}
-
-.arch-cursor.is-interactive.is-pressed .cursor-v {
-  transform: rotate(45deg) scaleY(0.84);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor * {
-    cursor: none !important;
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .arch-cursor {
-    display: none;
-  }
-}
-
 .intro-overlay {
   position: fixed;
   inset: 0;
@@ -1212,9 +1123,5 @@ body[data-active-view="contact"] .ink-field {
   .hero-img,
   .pub-plate {
     transition: none;
-  }
-
-  .arch-cursor {
-    display: none;
   }
 }

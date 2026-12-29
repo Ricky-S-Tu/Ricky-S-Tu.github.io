@@ -7,7 +7,6 @@
   const mobileDrawer = document.getElementById("mobile-drawer");
   const toastEl = document.getElementById("site-toast");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   const bibtexCatalog = {
     programbench:
@@ -728,51 +727,8 @@
     }
   });
 
-  const cursorEl = document.getElementById("arch-cursor");
   const interactiveSelector = "a, button, input, [role='button']";
   let isDraggingCanvas = false;
-
-  if (cursorEl && finePointer.matches && !reducedMotion.matches) {
-    let cursorActivated = false;
-
-    window.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") return;
-      if (!cursorActivated) {
-        cursorActivated = true;
-        document.body.classList.add("has-custom-cursor");
-        cursorEl.classList.add("is-visible");
-      }
-      cursorEl.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-
-      if (isDraggingCanvas || introDragging) {
-        cursorEl.classList.add("is-dragging");
-        cursorEl.classList.remove("is-interactive");
-        return;
-      }
-
-      cursorEl.classList.remove("is-dragging");
-      const target = event.target instanceof Element ? event.target : null;
-      const interactive = target ? target.closest(interactiveSelector) : null;
-      cursorEl.classList.toggle("is-interactive", Boolean(interactive));
-    });
-
-    window.addEventListener("pointerdown", () => {
-      cursorEl.classList.add("is-pressed");
-    });
-
-    window.addEventListener("pointerup", () => {
-      cursorEl.classList.remove("is-pressed");
-      cursorEl.classList.remove("is-dragging");
-    });
-
-    document.addEventListener("pointerleave", () => {
-      cursorEl.classList.remove("is-visible");
-    });
-
-    document.addEventListener("pointerenter", () => {
-      if (cursorActivated) cursorEl.classList.add("is-visible");
-    });
-  }
 
   const canvas = document.getElementById("ink-field");
   if (!canvas) return;
